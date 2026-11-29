@@ -825,7 +825,9 @@ const fdy=x=>{const d=x.length>10?new Date(x):new Date(x+"T12:00:00");return d.t
 const emo=(e,t)=>'<span class="e">'+e+'</span> <span>'+t+'</span>';
 let lm="";
 let cw=0,cmode=0;
-const cxv=l=>{const comp=+l.cancelCompensation||0,inc=l.cancelIncurred!=null?+l.cancelIncurred||0:(l.v===2&&l.items?l.items.reduce((t,i)=>t+i[1],0):(+l.cost||0)),ex=+l.cancelExtraCost||0,cost=inc+ex;return{comp,inc,ex,cost,net:comp-cost}};
+// A cancelled load counts only the TONU / compensation actually received (minus any extra cost the driver enters).
+// Its booked gross and its trip costs are never counted.
+const cxv=l=>{const comp=+l.cancelCompensation||0,inc=0,ex=+l.cancelExtraCost||0,cost=ex;return{comp,inc,ex,cost,net:comp-cost}};
 function weekPL(all,fxo){
   const can=all.filter(l=>l.cancelled),a=all.filter(l=>!l.cancelled),nw=a.filter(l=>l.v===2),od=a.filter(l=>l.v!==2),sm=x=>x.reduce((t,i)=>t+i[1],0),sf=f=>a.reduce((t,l)=>t+l[f],0);
   const vm={};nw.forEach(l=>l.items.forEach(i=>{vm[i[0]]=(vm[i[0]]||0)+i[1]}));
@@ -1005,7 +1007,7 @@ function cxPanel(l){
   return '<div class="cxp noprint" data-id="'+l.id+'"><b>'+(l.cancelled?"Edit cancellation":"Cancel load")+'</b><div class="sec">Cancellation type</div>'+
   '<label class="cxr"><input type="radio" name="cxt" value="no_payment"'+(c.type!=="tonu"?" checked":"")+'><span>No payment</span></label>'+
   '<label class="cxr"><input type="radio" name="cxt" value="tonu"'+(c.type==="tonu"?" checked":"")+'><span>TONU / Compensation</span></label>'+
-  fld("Compensation received","cxc",c.type==="tonu"?c.comp:0,c.type!=="tonu")+fld("Cost already incurred","cxi",c.inc)+'<p class="note" style="margin:0 0 8px">Operating cost spent before the cancellation. It starts from this load\'s saved variable cost.</p>'+fld("Additional cancellation cost","cxe",c.ex)+
+  fld("Compensation received","cxc",c.type==="tonu"?c.comp:0,c.type!=="tonu")+fld("Additional cancellation cost","cxe",c.ex)+
   '<div class="cxf"><span>Notes</span><div class="in" style="width:auto"><input id="cxn" type="text" maxlength="300" value="'+esc(c.note)+'" style="text-align:left"></div></div>'+
   '<div class="row"><span>Cancellation net</span><b id="cxv" style="color:'+(x.net<0?"var(--orange)":"var(--green)")+'">'+(x.net>0?"+":"")+$$(x.net)+'</b></div>'+
   '<div class="two" style="margin-top:10px"><button class="save" type="button" data-a="cxs" data-id="'+l.id+'" style="margin:0;min-height:48px">Save cancellation</button><button class="ghost" type="button" data-a="cxk" data-id="'+l.id+'">Back</button></div>'+
@@ -1013,9 +1015,9 @@ function cxPanel(l){
 }
 function lcCx(l,fz){
   const x=cxv(l),c=x.net<0?"var(--orange)":"var(--green)",sg=(x.net>0?"+":"")+$$(x.net),tn=l.cancelType==="tonu"?"TONU / Compensation":"No payment";
-  return '<details class="lc cxl" data-id="'+l.id+'"'+(opn[l.id]||(cnl&&cnl.id===l.id)?' open':'')+'><summary><div class="lh"><div><b class="u">'+esc(l.name)+'</b><small class="u">'+fd(l.date)+'</small></div><span class="bd s-cancelled">Cancelled</span></div><div class="lg">'+stt("Booked gross",$$(l.gross))+stt("Compensation",$$(x.comp))+stt("Cost / Loss",$$(x.cost))+'<div><small>Cancellation net</small><b style="color:'+c+'">'+sg+'</b></div></summary><div class="ld"><div class="stats"><div><small>Cancellation type</small><b>'+tn+'</b></div>'+stt("Cost already incurred",$$(x.inc))+stt("Additional cancellation cost",$$(x.ex))+'</div>'+
+  return '<details class="lc cxl" data-id="'+l.id+'"'+(opn[l.id]||(cnl&&cnl.id===l.id)?' open':'')+'><summary><div class="lh"><div><b class="u">'+esc(l.name)+'</b><small class="u">'+fd(l.date)+'</small></div><span class="bd s-cancelled">Cancelled</span></div><div class="lg">'+stt("Booked gross",$$(l.gross))+stt("Compensation",$$(x.comp))+stt("Extra cost",$$(x.cost))+'<div><small>Cancellation net</small><b style="color:'+c+'">'+sg+'</b></div></summary><div class="ld"><div class="stats"><div><small>Cancellation type</small><b>'+tn+'</b></div>'+stt("Additional cancellation cost",$$(x.ex))+'</div>'+
   (l.cancelNote?'<p class="note u" style="margin:6px 0 0">'+esc(l.cancelNote)+'</p>':'')+
-  '<p class="note" style="margin:8px 0 0">Original booked load (informational only)</p><div class="stats">'+stt("Loaded miles",l.L.toLocaleString())+stt("Deadhead miles",l.Dh.toLocaleString())+'</div>'+ldet(l)+cxBox(l)+
+  '<p class="note" style="margin:8px 0 0">Original booked load (informational only)</p><div class="stats">'+stt("Loaded miles",l.L.toLocaleString())+stt("Deadhead miles",l.Dh.toLocaleString())+'</div><p class="note" style="margin:6px 0 0">Only the TONU / compensation you received is counted in your profit. The booked gross and trip costs of a cancelled load are not counted.</p>'+cxBox(l)+
   '<div class="lbt noprint"><button class="ghost ed" data-a="edit" data-id="'+l.id+'">Edit</button><button class="ghost dl" data-a="del" data-id="'+l.id+'">'+(pend===l.id?"Sure?":"Delete")+'</button></div>'+(pend===l.id&&l.arch?'<p class="note noprint">Delete this archived load? The archived week will be recalculated.</p>':'')+'</div></details>';
 }
 function openCx(id){
@@ -1027,7 +1029,7 @@ function openCx(id){
 }
 function cxRead(){
   const c=cnl;if(!c)return;const g=id=>{const e=document.getElementById(id);return e?Math.max(0,parseFloat(e.value)||0):0},t=document.querySelector('.cxp input[name=cxt]:checked'),nn=document.getElementById("cxn");
-  if(t)c.type=t.value==="tonu"?"tonu":"no_payment";c.comp=c.type==="tonu"?g("cxc"):0;c.inc=g("cxi");c.ex=g("cxe");if(nn)c.note=nn.value;
+  if(t)c.type=t.value==="tonu"?"tonu":"no_payment";c.comp=c.type==="tonu"?g("cxc"):0;c.inc=0;c.ex=g("cxe");if(nn)c.note=nn.value;
   const v=document.getElementById("cxv");if(v){const x=cxv({cancelCompensation:c.comp,cancelIncurred:c.inc,cancelExtraCost:c.ex});v.textContent=(x.net>0?"+":"")+$$(x.net);v.style.color=x.net<0?"var(--orange)":"var(--green)"}
 }
 $("wk").addEventListener("input",e=>{if(e.target.closest&&e.target.closest(".cxp"))cxRead()});
@@ -1201,7 +1203,9 @@ $("ex").onclick=()=>{
   $("csv").value=t;$("csv").classList.remove("hide");
   try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="truck-loads-"+iso(new Date())+".csv";document.body.appendChild(a);a.click();a.remove()}catch(e){}
 };
-const RAW=`How to use|Cómo usar|راهنمای استفاده
+const RAW=`Extra cost|Costo extra|هزینه‌ی اضافی
+Only the TONU / compensation you received is counted in your profit. The booked gross and trip costs of a cancelled load are not counted.|Solo el TONU / compensación que recibiste cuenta en tu ganancia. El bruto reservado y los costos del viaje de una carga cancelada no se cuentan.|فقط TONU / غرامتی که دریافت کردی در سودت حساب می‌شود. مبلغ رزروشده و هزینه‌های سفرِ بار کنسل‌شده حساب نمی‌شوند.
+How to use|Cómo usar|راهنمای استفاده
 How to use Truck Profit|Cómo usar Truck Profit|راهنمای استفاده از Truck Profit
 Know your profit before you take the load. Follow these steps the first time; after that, a load takes about 20 seconds.|Conoce tu ganancia antes de tomar la carga. Sigue estos pasos la primera vez; después, cada carga toma unos 20 segundos.|پیش از قبول بار، سودت را بدان. بار اول این مراحل را دنبال کن؛ بعد از آن هر بار حدود ۲۰ ثانیه وقت می‌گیرد.
 Your home screen|Tu pantalla de inicio|صفحه‌ی اصلی
@@ -1674,7 +1678,9 @@ Target profit margin|Margen de ganancia meta|حاشیهٔ سود هدف
 ~/wk|/sem|/هفته`;
 const TR={es:{},fa:{},tr:{},ru:{},uz:{}},FR=[];
 RAW.split("\n").forEach(r=>{const f=r.split("|");let k=f[0];const fr=k[0]==="~";if(fr)k=k.slice(1);TR.es[k]=f[1];TR.fa[k]=f[2];if(fr)FR.push(k)});
-const RAW2=`How to use|Nasıl kullanılır|Как пользоваться|Qanday foydalanish
+const RAW2=`Extra cost|Ek maliyet|Доп. расходы|Qo‘shimcha xarajat
+Only the TONU / compensation you received is counted in your profit. The booked gross and trip costs of a cancelled load are not counted.|Kârınıza yalnızca aldığınız TONU / tazminat sayılır. İptal edilen yükün rezerve brütü ve yol maliyetleri sayılmaz.|В прибыль идёт только полученный TONU / компенсация. Заявленная выручка и расходы рейса отменённого груза не учитываются.|Foydangizga faqat olingan TONU / kompensatsiya hisoblanadi. Bekor qilingan yukning bron summasi va yo‘l xarajatlari hisoblanmaydi.
+How to use|Nasıl kullanılır|Как пользоваться|Qanday foydalanish
 How to use Truck Profit|Truck Profit nasıl kullanılır|Как пользоваться Truck Profit|Truck Profit’dan qanday foydalanish
 Know your profit before you take the load. Follow these steps the first time; after that, a load takes about 20 seconds.|Yükü almadan önce kârınızı bilin. İlk seferde bu adımları izleyin; sonra her yük yaklaşık 20 saniye sürer.|Узнайте прибыль до того, как возьмёте груз. В первый раз пройдите эти шаги; потом на груз уходит около 20 секунд.|Yukni olishdan oldin foydangizni biling. Birinchi marta bu qadamlarni bajaring; keyin har bir yuk taxminan 20 soniya oladi.
 Your home screen|Ana ekranınız|Главный экран|Bosh ekran
@@ -2201,7 +2207,7 @@ const SL={neg:"Below target",met:"Target met",above:"Above target",pass:"Below b
 const CHV='<svg class="rlc" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 function dashLoads(){const g={};loads.filter(l=>!l.arch).forEach(l=>{const k=wkOf(l.date);(g[k]=g[k]||[]).push(l)});const ks=Object.keys(g).sort().reverse();return ks.length?g[ks[0]]:[]}
 function rlHTML(l){
-  if(l.cancelled){const x=cxv(l),o=!!ropen[l.id];return '<div class="rl'+(o?' open':'')+'" data-id="'+l.id+'"><button type="button" class="rlh" aria-expanded="'+o+'"><span class="rlt"><b class="u">'+esc(l.name)+'</b><small class="u">'+fd(l.date)+'</small></span><span class="rlg">'+(x.net>0?"+":"")+$$(x.net)+'</span><span class="bd s-cancelled">Cancelled</span>'+CHV+'</button><div class="acc"><div class="acci"><div class="stats">'+stt("Booked gross",$$(l.gross))+stt("Compensation",$$(x.comp))+stt("Cost / Loss",$$(x.cost))+'<div><small>Cancellation net</small><b style="color:'+(x.net<0?'var(--orange)':'var(--green)')+'">'+(x.net>0?"+":"")+$$(x.net)+'</b></div></div><button type="button" class="ghost" data-go="p4">Open in Loads</button></div></div></div>'}
+  if(l.cancelled){const x=cxv(l),o=!!ropen[l.id];return '<div class="rl'+(o?' open':'')+'" data-id="'+l.id+'"><button type="button" class="rlh" aria-expanded="'+o+'"><span class="rlt"><b class="u">'+esc(l.name)+'</b><small class="u">'+fd(l.date)+'</small></span><span class="rlg">'+(x.net>0?"+":"")+$$(x.net)+'</span><span class="bd s-cancelled">Cancelled</span>'+CHV+'</button><div class="acc"><div class="acci"><div class="stats">'+stt("Booked gross",$$(l.gross))+stt("Compensation",$$(x.comp))+stt("Extra cost",$$(x.cost))+'<div><small>Cancellation net</small><b style="color:'+(x.net<0?'var(--orange)':'var(--green)')+'">'+(x.net>0?"+":"")+$$(x.net)+'</b></div></div><button type="button" class="ghost" data-go="p4">Open in Loads</button></div></div></div>'}
   const s=lStat(l),nt=l.fnet!=null?l.fnet:l.net,cs=l.fcost!=null?l.fcost:l.cost,am=l.M?l.gross/l.M:0,mg=l.gross?nt/l.gross:0,o=!!ropen[l.id];
   return '<div class="rl'+(o?' open':'')+'" data-id="'+l.id+'"><button type="button" class="rlh" aria-expanded="'+o+'"><span class="rlt"><b class="u">'+esc(l.name)+'</b><small class="u">'+fd(l.date)+' · '+l.M.toLocaleString()+' mi</small></span><span class="rlg">'+$$(l.gross)+'</span><span class="bd s-'+s+'">'+SL[s]+'</span>'+CHV+'</button><div class="acc"><div class="acci"><div class="stats">'+
   '<div><small>Net</small><b style="color:'+(nt<0?'var(--orange)':'var(--green)')+'">'+(nt>0?"+":"")+$$(nt)+'</b></div>'+stt("Total operating cost",$$(cs))+stt("All-mile RPM",$$(am,2))+stt("Margin",pc(mg))+stt("Loaded miles",l.L.toLocaleString())+stt("Deadhead miles",l.Dh.toLocaleString())+
