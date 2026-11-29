@@ -32,9 +32,9 @@ h1{font-size:22px;font-weight:800;margin:0;letter-spacing:-.4px;line-height:1.1}
 select.ghost{background:var(--card2);color:var(--tx)}
 .ghost.on{border-color:var(--teal);color:var(--teal)}
 .card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 60%),var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
-.card h3{margin:0 0 12px;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--mu)}
+.card h2{margin:0 0 12px;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--mu)}
 .verdict{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.verdict h3,.card.wk .verdict h3{margin:0;font-size:15px;letter-spacing:0;text-transform:none;color:var(--tx)}
+.verdict h2,.card.wk .verdict h2{margin:0;font-size:15px;letter-spacing:0;text-transform:none;color:var(--tx)}
 .hero{border-radius:18px;padding:20px 18px 16px;margin-bottom:12px;background:linear-gradient(160deg,#10302f,#0b1a1f);border:1px solid rgba(47,217,196,.3);transition:border-color .3s}
 .hero[data-n="-"]{border-color:rgba(255,138,76,.45)}
 .hero .l{display:block;font-size:12px;font-weight:800;letter-spacing:1px;color:var(--mu)}
@@ -88,7 +88,7 @@ details.dt summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:13
 .save{width:100%;margin-top:12px;min-height:52px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--teal),#23a9bd);color:#04191b;font:800 16px Manrope,sans-serif;cursor:pointer}
 textarea{width:100%;margin-top:10px;background:#08141a;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:8px;font:12px monospace}
 .prt{display:none;margin:0 0 12px}
-#pv h3{margin:16px 0 6px;text-transform:none;letter-spacing:0;font-size:15px;color:var(--tx)}#pv h3:first-child{margin-top:0}#pv p,#pv li{font-size:14px;line-height:1.6;color:var(--mu);margin:0 0 6px}#pv ul{padding-inline-start:20px;margin:0}
+#pv h2{margin:16px 0 6px;text-transform:none;letter-spacing:0;font-size:15px;color:var(--tx)}#pv h2:first-child{margin-top:0}#pv p,#pv li{font-size:14px;line-height:1.6;color:var(--mu);margin:0 0 6px}#pv ul{padding-inline-start:20px;margin:0}
 .tg{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.5px;padding:3px 8px;border-radius:8px;margin-bottom:6px}
 .k-be small,.k-go small{display:block}
 .k-be{border-inline-start:3px solid var(--orange)}.k-go{border-inline-start:3px solid var(--green)}
@@ -338,7 +338,7 @@ body.revpad #p2{padding-bottom:76px}
 /* ---------- interface guidelines pass ---------- */
 button,a,input,select,summary,label,textarea{touch-action:manipulation}
 button,summary{-webkit-tap-highlight-color:transparent}
-h1,h3,h4,.brhl,.ctat b{text-wrap:balance}
+h1,h2,h4,.brhl,.ctat b{text-wrap:balance}
 .note,.bri,.brs,.nws{text-wrap:pretty}
 button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,[role=button]:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .in:focus-within{box-shadow:0 0 0 3px rgba(47,217,196,.22)}
@@ -499,34 +499,101 @@ html[data-theme=blue] .m.hl b{color:#1d3fc4}
 html[data-theme=blue] h1 span{color:#2f5be8}
 html[data-theme=blue] .ghost.ed{color:#2f5be8}
 }
-@media print{:root{--tx:#000;--mu:#444;--line:#bbb}body{background:#fff;color:#000}.top,.snav,#p0,.noprint,.tools,.stk,#acc,.note.pvl{display:none!important}.prt{display:block}.card{background:none;break-inside:avoid;border-color:#bbb}.m,.lc{background:#f2f2f2}.card h3{color:#444}body.printing .wk:not(.pr){display:none}}
+@media print{:root{--tx:#000;--mu:#444;--line:#bbb}body{background:#fff;color:#000}.top,.snav,#p0,.noprint,.tools,.stk,#acc,.note.pvl{display:none!important}.prt{display:block}.card{background:none;break-inside:avoid;border-color:#bbb}.m,.lc{background:#f2f2f2}.card h2{color:#444}body.printing .wk:not(.pr){display:none}}
+
+/* ---------- impeccable polish pass ---------- */
+.top h1{white-space:nowrap;font-size:21px}.ctl{gap:5px}
+#lang{max-width:74px;padding:0 6px}
+@media (max-width:430px){.top .sub{display:none}}
+.mth{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line)!important;border-radius:0 0 12px 12px!important}
+.mth svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+h2{font-size:1.17em}
+#snav{display:none!important}
+.app{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.tbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border:0;border-radius:14px;background:none;color:var(--mu);font:700 11px Manrope,sans-serif;cursor:pointer;transition:color var(--motion-fast) ease,background var(--motion-fast) ease,transform var(--motion-fast) var(--ease-premium)}
+.tb svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tb span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb.on{color:var(--tx);background:color-mix(in srgb,var(--teal) 14%,transparent)}.tb.on svg{color:var(--teal)}
+.tb:active{transform:scale(.94)}
+@media (min-width:760px){.tbar{left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:520px;border:1px solid var(--line);border-radius:20px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.18)}}
+.more{position:fixed;inset:0;z-index:44}.more.hide{display:none}
+.morebd{position:absolute;inset:0;background:rgba(0,0,0,.28)}
+.mores{position:absolute;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));min-width:190px;display:grid;gap:2px;padding:6px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.25);animation:motionIn .22s var(--ease-premium)}
+[dir=rtl] .mores{right:auto;left:12px}
+.mores button{min-height:48px;text-align:start;padding:0 14px;border:0;border-radius:12px;background:none;color:var(--tx);font:700 15px Manrope,sans-serif;cursor:pointer}
+.mores button.on{background:color-mix(in srgb,var(--teal) 14%,transparent)}
+@media (hover:hover){.mores button:hover{background:var(--card2)}}
+.rvb{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+.fl{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body.revpad #p2{padding-bottom:84px}
+.top .ghost{min-height:44px}.top .ic{width:44px}
+select.ghost,.ps{font-size:16px}
+.dm3 small,.brcc small{font-size:11px}
+.k-be,.k-go{border-inline-start:0}.k-be{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--orange) 45%,transparent)}.k-go{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--green) 45%,transparent)}
+.brtip{border-inline-start:0;border:1px solid color-mix(in srgb,var(--teal) 40%,transparent)}
+.nwc{border:1px solid var(--line)!important;border-top:3px solid rgb(var(--acr))!important}
+.wkx.hide{display:none}
+.wkr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wkr>div{flex:1;min-width:0}.wkr small{display:block;font-size:12px;color:var(--mu);font-weight:600}.wkr b{display:block;font-size:24px;font-weight:800;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.wkr>div:last-child{text-align:end}
+.wkr svg{width:22px;height:22px;flex-shrink:0;stroke:var(--mu);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .wkr svg{transform:scaleX(-1)}
+.wkw{margin:10px 0 0;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.45;font-weight:600;background:color-mix(in srgb,var(--orange) 12%,transparent);color:var(--tx)}
+.in.bad{border-color:var(--orange)!important}
+.inerr{margin:4px 0 0;font-size:12px;font-weight:600;color:var(--orange);text-align:end}
+.mtk{margin-bottom:12px}
+.mtk>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;padding:12px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);cursor:pointer;margin-bottom:12px}
+.mtk>summary::-webkit-details-marker{display:none}
+.mtt{min-width:0}.mtt b{display:block;font-size:15px}.mtt small{display:block;font-size:12px;color:var(--mu);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtk>summary svg{width:20px;height:20px;flex-shrink:0;stroke:var(--mu);fill:none;stroke-width:2;transition:transform var(--motion-normal) var(--ease-premium)}
+.mtk[open]>summary svg{transform:rotate(180deg)}
+.exm{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;background:rgba(255,255,255,.16);vertical-align:1px}.exm.hide{display:none}
+.vlg{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 0}.vlg span{display:inline-flex;align-items:center;gap:6px}.vlg .dot{margin:0}
+.vit>div{line-height:1.25;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.gls>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--teal);list-style:none}
+.gls>summary::-webkit-details-marker{display:none}
+.gls dl{margin:8px 0 0}.gls dt{font-weight:800;margin-top:10px}.gls dd{margin:2px 0 0;color:var(--mu);font-size:13px;line-height:1.5}
+.dzkey>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--mu);font-size:13px}
+.brz .brcc{height:100%}
+.brzc{flex:1;width:100%;max-width:38px;display:flex;flex-direction:column}
+.brzp{display:flex;align-items:flex-end}.brzn{display:flex;align-items:flex-start;border-top:1.5px solid var(--mu)}
+.brzp i,.brzn i{display:block;width:100%}
+.brzp i{border-radius:8px 8px 3px 3px;transform-origin:bottom;animation:brRise .8s var(--ease-premium) backwards}
+.brzn i{border-radius:3px 3px 8px 8px;transform-origin:top;animation:brRise .8s var(--ease-premium) backwards}
+html[data-theme=light]{--mu:#636669}
+html[data-theme=light] h1 span{color:#1c8a3f}
+html[data-theme=light] .m.hl{background:rgba(69,200,99,.12)}
+html[data-theme=blue]{--mu:#5d6584}
+::selection{background:color-mix(in srgb,var(--teal) 30%,transparent)}
+@media print{.tbar,.more{display:none!important}}
+@media (prefers-reduced-motion:reduce){.mores,.brzp i,.brzn i{animation:none}}
 </style>
 </head>
 <body>
 <div class="app">
-<div class="top"><div><h1 data-no-translate="true" translate="no">Truck <span>Profit</span></h1><p class="sub">Load Profit &amp; Rate Calculator</p></div><div class="ctl"><button class="ghost dz" id="dzb" type="button" aria-label="Diesel prices" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 012-2h6a2 2 0 012 2v16M3 21h12M14 9h2a2 2 0 012 2v5a1.5 1.5 0 003 0V8l-3-3"/><path d="M6.5 7h5"/></svg><span id="dzv" class="u">--</span></button><select id="lang" class="ghost" aria-label="Language"><option value="en">EN</option><option value="es">ES</option><option value="fa">فارسی</option><option value="tr">TR</option><option value="ru">RU</option><option value="uz">UZ</option></select><button class="ghost ic" id="thb" type="button" aria-label="Theme" title="Theme"><svg viewBox="0 0 24 24" aria-hidden="true" id="thi"></svg></button><button class="ghost ic" id="acb" type="button" aria-label="Account" title="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button></div></div>
+<div class="top"><div><h1 data-no-translate="true" translate="no">Truck <span>Profit</span></h1><p class="sub">Load Profit &amp; Rate Calculator</p></div><div class="ctl"><button class="ghost dz" id="dzb" type="button" aria-label="Diesel prices" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 012-2h6a2 2 0 012 2v16M3 21h12M14 9h2a2 2 0 012 2v5a1.5 1.5 0 003 0V8l-3-3"/><path d="M6.5 7h5"/></svg><span id="dzv" class="u">--</span></button><select id="lang" class="ghost" aria-label="Language"><option value="en">EN</option><option value="es">ES</option><option value="fa">فارسی</option><option value="tr">TR</option><option value="ru">RU</option><option value="uz">UZ</option></select><button class="ghost ic" id="acb" type="button" aria-label="Account" title="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button></div></div>
 <div class="eb hide" id="eb" role="status"><div class="ebt"><b>Editing Saved Load</b><small class="u" id="ebn"></small></div><p class="note hide" id="ebw" style="margin:6px 0 0"></p><div class="eba"><button class="save" data-ebs type="button">Save Changes</button><button class="ghost" data-ebc type="button">Cancel Edit</button></div><div class="ebd hide" id="ebd"><span>Discard unsaved changes?</span><div class="two"><button class="ghost dl" id="ebdd" type="button">Discard</button><button class="ghost" id="ebdc" type="button">Continue Editing</button></div></div></div>
-<nav class="snav hide" id="snav" aria-label="Sections"><button type="button" class="pill" data-go="p0" aria-label="Dashboard" title="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button><button type="button" class="pill" data-go="p1">Summary</button><button type="button" class="pill" data-go="p2">Inputs</button><button type="button" class="pill" data-go="p3">Costs</button><button type="button" class="pill" data-go="p4">Loads</button><button type="button" class="pill" data-go="p7">Driver</button><button type="button" class="pill" data-go="p6">News</button></nav>
+<span id="snav" hidden></span>
 <section id="p0">
 <button type="button" class="cta mi" id="addNew" data-go="p2"><span class="ctai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="ctat"><b>Add new load</b><small>Start a new load calculation</small></span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 <div class="dgrid">
-<button type="button" class="dashboard-card mi dc-sum" id="dcS" data-go="p1" data-n="+"><span class="dch"><span class="dci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><span class="dct"><b>Summary</b><small>Current load</small></span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><span class="dbig" id="dsNet"></span><span class="dlab">Net profit</span><span class="dm3"><span><b id="dsRpm"></b><small>All-mile RPM</small></span><span><b id="dsMg"></b><small>Margin</small></span><span><b id="dsLd"></b><small>Loads</small></span></span></button>
+<button type="button" class="dashboard-card mi dc-sum" id="dcS" data-go="p1" data-n="+"><span class="dch"><span class="dci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><span class="dct"><b>Summary</b><small>Current load</small></span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><span class="dbig" id="dsNet"></span><span class="dlab">Net profit <span class="exm hide" id="dsEx">Example numbers</span></span><span class="dm3"><span><b id="dsRpm"></b><small>All-mile RPM</small></span><span><b id="dsMg"></b><small>Margin</small></span><span><b id="dsLd"></b><small>Loads</small></span></span></button>
 <button type="button" class="dashboard-card mi dc-in" data-go="p2"><span class="dch"><span class="dci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></span><span class="dct"><b>Inputs</b><small>Current load</small></span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><span class="dbig" id="diG"></span><span class="dlab">Gross revenue</span><span class="dm3"><span><b id="diL"></b><small>Loaded</small></span><span><b id="diD"></b><small>Deadhead</small></span><span><b id="diT"></b><small>Total</small></span></span></button>
 <button type="button" class="dashboard-card mi dc-co" data-go="p3"><span class="dch"><span class="dci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c0-1.2-1.3-2-3-2s-3 .8-3 2 1.3 1.8 3 2.2 3 1 3 2.3-1.3 2-3 2-3-.8-3-2"/></svg></span><span class="dct"><b>Costs</b><small>Current load</small></span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><span class="dbig" id="dcC"></span><span class="dlab">Total operating cost</span><span class="mb" aria-hidden="true"><i id="dcBv"></i><i id="dcBf"></i></span><span class="dm3"><span><b id="dcF"></b><small>Fuel</small></span><span><b id="dcV"></b><small>Variable</small></span><span><b id="dcX"></b><small>Fixed</small></span></span></button>
 <button type="button" class="dashboard-card mi dc-lo" data-go="p4"><span class="dch"><span class="dci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg></span><span class="dct"><b>Loads</b><small>This week</small></span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><span class="dbig"><span id="dlN"></span></span><span class="dlab hide" id="dlCx"><span id="dlCn"></span> <span>completed</span> · <span id="dlXn"></span> <span>cancelled</span></span><span class="dlab" id="dlGW"><span>Week gross</span> <span id="dlG"></span></span><span id="dlR"></span></button>
 </div>
 <div class="dcols">
-<div class="card mi"><h3>Weekly performance</h3>
+<div class="card mi"><h2>Weekly performance</h2>
 <div id="wBody" class="hide"><div class="wp4"><div><small>Net profit</small><b id="wNet"></b></div><div><small>Margin</small><b id="wMg"></b></div><div><small>Gross</small><b id="wGr"></b></div><div><small>Operating cost</small><b id="wCo"></b></div></div>
 <div class="hbr g"><span>Gross</span><div class="bk"><i id="wbG"></i></div><b id="wvG"></b></div>
 <div class="hbr c"><span>Operating cost</span><div class="bk"><i id="wbC"></i></div><b id="wvC"></b></div>
 <div class="hbr n" id="wrN"><span>Net profit</span><div class="bk"><i id="wbN"></i></div><b id="wvN"></b></div></div>
 <p class="note" id="wEmpty" style="margin:0">Save a load to see your weekly performance.</p></div>
-<div class="card mi"><h3>Recent loads</h3><div id="dRecent"></div></div>
+<div class="card mi"><h2>Recent loads</h2><div id="dRecent"></div></div>
 </div>
 <div class="sec mi">Quick actions</div>
 <div class="qa">
-<button type="button" class="qb mi" style="--acr:167,139,250" data-go="p4"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>View all loads</span></button>
 <button type="button" class="qb mi" style="--acr:74,168,255" data-go="p4" data-sc="wk"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg><span>Weekly report</span></button>
 <button type="button" class="qb mi" style="--acr:255,138,76" data-go="p4" data-sc=".tools"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><path d="M6 14h12v7H6z"/></svg><span>Print / Export</span></button>
 <button type="button" class="qb mi" style="--acr:47,217,196" data-go="p6"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg><span>Trucking news</span></button>
@@ -537,9 +604,18 @@ html[data-theme=blue] .ghost.ed{color:#2f5be8}
 <section id="p1" class="hide">
 <div class="hero" id="hero" data-s="take" data-n="+"><small class="l">NET PROFIT</small><div class="hn" id="hNet"></div><div class="hs"><div><b id="hMg"></b><small>Margin</small></div><div><b id="hAm"></b><small>All-mile RPM</small></div><div><b id="hNp"></b><small>Net / all mile</small></div></div></div>
 <div class="dec" id="dec" data-s="take"><span class="dbadge" id="vt"></span><p class="dsub" id="vp"></p><div class="d3"><div><small>Current offer</small><b id="dO"></b></div><div><small>Minimum</small><b id="dM"></b></div><div><small>Target</small><b id="dT"></b></div></div></div>
-<div class="card"><h3>Negotiation</h3><div id="cta"></div></div>
+<div class="card wkx" id="wkx"></div>
+<div class="card"><h2>Negotiation</h2><div id="cta"></div></div>
 <div class="card"><div class="two" id="rt"></div><div class="stats" id="rs"></div></div>
-<div class="card" id="savecard"><h3>Save this load</h3><div class="two"><div><label class="fl2" for="lname">Load / broker name</label><div class="in" style="width:auto"><input id="lname" name="lname" type="text" autocomplete="off" maxlength="80" placeholder="e.g. ABC Logistics…" style="text-align:left"></div></div><div><label class="fl2" for="ldate">Date</label><div class="in" style="width:auto"><input id="ldate" name="ldate" type="date" style="text-align:left"></div></div></div><button class="save" id="save">Save to Loads</button><button class="save hide" id="savech" data-ebs type="button">Save Changes</button><div class="dupb hide" id="dupb"><p>This looks like a duplicate load.</p><div class="two"><button class="ghost" id="dupc" type="button">Cancel</button><button class="ghost dl" id="dups" type="button">Save Anyway</button></div></div><button class="ghost hide" id="vil" type="button" style="margin-top:8px;width:100%">View in Loads</button><p class="note" id="smsg" role="status" aria-live="polite"></p></div>
+<details class="card gls"><summary>What do these numbers mean?</summary><dl>
+<dt>Loaded RPM</dt><dd>Gross pay divided by loaded miles: what the broker pays per mile with freight.</dd>
+<dt>All-mile RPM</dt><dd>Gross pay divided by all miles, including deadhead. This is the number to compare with your cost per mile.</dd>
+<dt>Break-even (minimum)</dt><dd>The lowest gross pay that covers every cost of this load. Below it you lose money.</dd>
+<dt>Target (good price)</dt><dd>The gross pay that reaches your target profit margin.</dd>
+<dt>Margin</dt><dd>Net profit as a percent of gross pay.</dd>
+<dt>Deadhead</dt><dd>Empty miles driven to pick up the load. You pay for them, but nobody pays you for them.</dd>
+</dl></details>
+<div class="card" id="savecard"><h2>Save this load</h2><div class="two"><div><label class="fl2" for="lname">Load / broker name</label><div class="in" style="width:auto"><input id="lname" name="lname" type="text" autocomplete="off" maxlength="80" placeholder="e.g. ABC Logistics…" style="text-align:left"></div></div><div><label class="fl2" for="ldate">Date</label><div class="in" style="width:auto"><input id="ldate" name="ldate" type="date" style="text-align:left"></div></div></div><button class="save" id="save">Save to Loads</button><button class="save hide" id="savech" data-ebs type="button">Save Changes</button><div class="dupb hide" id="dupb"><p>This looks like a duplicate load.</p><div class="two"><button class="ghost" id="dupc" type="button">Cancel</button><button class="ghost dl" id="dups" type="button">Save Anyway</button></div></div><button class="ghost hide" id="vil" type="button" style="margin-top:8px;width:100%">View in Loads</button><p class="note" id="smsg" role="status" aria-live="polite"></p></div>
 </section>
 
 <section id="p2" class="hide"><div class="stk" id="stk" data-s="take"><div><small>Net</small><b id="sNet"></b></div><div><small>All-mile</small><b id="sAm"></b></div><span class="sb" id="sDec"></span></div><div id="form"></div><p class="note">Fixed costs are entered per week. Each load is charged its share: total miles (loaded + deadhead) divided by your weekly miles. Driver pay, fuel, maintenance and tires use loaded + deadhead miles. Dispatch % comes out of gross revenue. Estimates only, not financial advice.</p><div class="eba hide" id="eb2" style="margin-top:12px"><button class="save" data-ebs type="button">Save Changes</button><button class="ghost" data-ebc type="button">Cancel Edit</button></div><button class="cta rvc" id="rev" type="button"><span class="ctx"><b>Review & Save Load</b><small>Review profit, rate, and save this load</small></span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -549,8 +625,8 @@ html[data-theme=blue] .ghost.ed{color:#2f5be8}
 <div class="two" style="margin-bottom:14px"><button class="ghost on" id="c1">This load</button><button class="ghost" id="c2">This week</button></div>
 <div id="cL">
 <div class="card"><div class="row" style="padding:0"><span>Total weekly fixed cost</span><b id="twf2"></b></div></div>
-<div class="card"><h3>Cost breakdown</h3><div id="bk"></div></div>
-<div class="card"><h3>Load health</h3><div class="vit" id="vit"></div></div>
+<div class="card"><h2>Cost breakdown</h2><div id="bk"></div></div>
+<div class="card"><h2>Load health</h2><div class="vit" id="vit"></div><p class="note vlg"><span><i class="dot g"></i> Healthy</span> <span><i class="dot o"></i> Watch</span> <span><i class="dot r"></i> High</span></p></div>
 </div>
 <div id="cW" class="hide"></div>
 </section>
@@ -558,11 +634,11 @@ html[data-theme=blue] .ghost.ed{color:#2f5be8}
 <section id="p4" class="hide">
 <h2 class="prt">Truck Profit weekly report</h2>
 <div class="card tools"><div class="two"><button class="ghost on" id="fa">Active</button><button class="ghost" id="fr">Archived</button><button class="ghost" id="pa">Print all</button><button class="ghost" id="ex">Export CSV</button></div><textarea id="csv" class="hide" readonly rows="6" aria-label="CSV export"></textarea></div>
-<div class="card tools hide" id="acc"><h3>Cloud sync</h3><p class="note" id="acs" style="margin:0 0 6px"></p><div id="acf"><div class="f"><label for="em">Email</label><div class="in"><input id="em" type="email" autocomplete="username" style="text-align:left"></div></div><div class="f"><label for="pw">Password</label><div class="in"><input id="pw" type="password" autocomplete="current-password" style="text-align:left"></div></div><div class="two" style="margin-top:10px"><button class="ghost" id="si">Sign in</button><button class="ghost" id="su">Create account</button></div></div><button class="ghost hide" id="so">Sign out</button></div>
+<div class="card tools hide" id="acc"><h2>Cloud sync</h2><p class="note" id="acs" style="margin:0 0 6px"></p><div id="acf"><div class="f"><label for="em">Email</label><div class="in"><input id="em" type="email" autocomplete="username" style="text-align:left"></div></div><div class="f"><label for="pw">Password</label><div class="in"><input id="pw" type="password" autocomplete="current-password" style="text-align:left"></div></div><div class="two" style="margin-top:10px"><button class="ghost" id="si">Sign in</button><button class="ghost" id="su">Create account</button></div></div><button class="ghost hide" id="so">Sign out</button></div>
 <div id="wk"></div>
 </section>
 <section id="p6" class="hide">
-<div class="card"><div class="verdict"><h3 style="margin:0">Trucking news</h3><button class="ghost" id="nwR" type="button" style="min-height:40px">Refresh</button></div><p class="note" id="nwU" role="status" aria-live="polite" style="margin:8px 0 0"></p></div>
+<div class="card"><div class="verdict"><h2 style="margin:0">Trucking news</h2><button class="ghost" id="nwR" type="button" style="min-height:40px">Refresh</button></div><p class="note" id="nwU" role="status" aria-live="polite" style="margin:8px 0 0"></p></div>
 <div class="seg" id="nwSeg" role="group"><button type="button" class="on" aria-pressed="true" data-v="rep">Weekly report</button><button type="button" aria-pressed="false" data-v="news">News</button></div>
 <div id="brf"></div>
 <div id="nwV" class="hide">
@@ -582,10 +658,10 @@ html[data-theme=blue] .ghost.ed{color:#2f5be8}
 <div class="dzmain"><div class="dzbig num" id="dzP">--</div><small>National Average</small></div>
 <div class="dzg"><div><small>Weekly Change</small><b class="num" id="dzC">--</b></div><div><small>Last Updated</small><b class="u" id="dzU">--</b></div><div class="wd"><small>Source</small><b class="u">U.S. Energy Information Administration</b></div></div>
 <p class="note dzoff hide" id="dzOff"><span>Offline cached data</span> <span>Last updated</span> <span class="u" id="dzOffD"></span></p>
-<p class="note dzoff hide" id="dzErr">Diesel prices are unavailable right now.</p>
+<p class="note dzoff hide" id="dzErr">Diesel prices can’t load right now. Check your connection, then open this panel again.</p>
 <button type="button" class="save dzuse" id="dzUseN">Use this price</button>
-<div class="card dzkey hide" id="dzKey"><p class="note" style="margin:0 0 8px">Live diesel prices need a free EIA API key.</p><div class="in" style="width:auto"><input id="dzK" type="text" aria-label="EIA API key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="EIA API key" style="text-align:left"></div><button type="button" class="ghost" id="dzKs" style="margin-top:8px;width:100%">Save key</button></div>
-<h3 class="dzh3">Diesel Prices by State</h3>
+<details class="card dzkey hide" id="dzKey"><summary>Advanced: use your own EIA data key</summary><p class="note" style="margin:8px 0">Only needed if the built-in price service stops working.</p><div class="in" style="width:auto"><input id="dzK" type="text" aria-label="EIA API key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="EIA API key" style="text-align:left"></div><button type="button" class="ghost" id="dzKs" style="margin-top:8px;width:100%">Save key</button></details>
+<h2 class="dzh3">Diesel Prices by State</h2>
 <div class="dzmap" id="dzMapW"><svg id="dzMap" viewBox="0 0 484 352" role="group" aria-label="Diesel prices by state"></svg><div class="dztip" id="dzTip"></div></div>
 <div class="dzleg"><span class="u" id="dzLo"></span><i></i><span class="u" id="dzHi"></span></div>
 <p class="note" id="dzHint" style="text-align:center">Tap a state on the map</p>
@@ -595,6 +671,8 @@ html[data-theme=blue] .ghost.ed{color:#2f5be8}
 <p class="note">Weekly EIA averages. Where EIA has no state series, the regional average is shown.</p>
 </div></div>
 <div class="rvb hide" id="rvb"><button class="save" id="rvb2" type="button">Review & Save</button></div>
+<nav class="tbar" id="tbar" aria-label="Sections"><button type="button" class="tb" data-go="p0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></button><button type="button" class="tb" data-go="p2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Inputs</span></button><button type="button" class="tb" data-go="p1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Summary</span></button><button type="button" class="tb" data-go="p4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Loads</span></button><button type="button" class="tb" id="tbMore" aria-haspopup="true" aria-expanded="false" aria-controls="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>More</span></button></nav>
+<div class="more hide" id="more"><div class="morebd" id="moreBd"></div><div class="mores" role="menu" aria-label="More"><button type="button" role="menuitem" data-go="p3">Costs</button><button type="button" role="menuitem" data-go="p7">Driver</button><button type="button" role="menuitem" data-go="p6">News</button><button type="button" role="menuitem" data-go="p5">Privacy</button><button type="button" role="menuitem" id="thb" class="mth"><svg viewBox="0 0 24 24" aria-hidden="true" id="thi"></svg><span>Theme</span></button></div></div>
 <div class="fl" id="fl" role="status" aria-live="polite"></div>
 <script>
 const G=[
@@ -610,13 +688,14 @@ const G=[
 const D={};let store=null;
 try{store=JSON.parse(localStorage.getItem("tpc3")||"null")}catch(e){}
 const $=id=>document.getElementById(id);
-const n=id=>{const v=parseFloat($(id).value);return isNaN(v)?0:v};
+const n=id=>{const v=parseFloat($(id).value);return isNaN(v)||v<0?0:v};
 const $$=(x,d=0)=>(x<0?"-":"")+"$"+Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 const pc=x=>(x*100).toFixed(1)+"%";
 const fld=([id,l,d,u,t])=>{D[id]=d;const v=store&&store[id]!=null?store[id]:d;return{id,l,h:t?'<div class="in" style="width:auto"><input id="'+id+'" type="datetime-local" value="'+v+'" style="text-align:left"></div>':'<div class="in"><input id="'+id+'" type="number" inputmode="decimal" step="any" value="'+v+'"><span>'+u+'</span></div>'}};
 const fixRow=([id,l,d,pd,lg])=>{const own=store&&store[id]!=null,lv=!own&&lg&&store&&store[lg]!=null?store[lg]:null,v=own?store[id]:lv!=null?lv:d,per=store&&store[id+"_p"]!=null?store[id+"_p"]:(lv!=null?"w":pd);D[id]=d;D[id+"_p"]=pd;
 return '<div class="f fx"><label for="'+id+'" id="lb_'+id+'">'+l+'</label><div class="fxc"><div class="in"><input id="'+id+'" type="number" inputmode="decimal" step="any" value="'+v+'"><span>$</span></div><select id="'+id+'_p" class="ps" aria-labelledby="lb_'+id+'"><option value="m"'+(per==="m"?" selected":"")+'>Monthly</option><option value="w"'+(per==="w"?" selected":"")+'>Weekly</option></select></div><p class="eq u" id="'+id+'_e"></p></div>'};
-$("form").innerHTML=G.map(([t,fs,q])=>{if(q===2)return '<div class="card"><h3>'+t+'</h3>'+fs.map(fixRow).join("")+(t==="Monthly fixed costs"?'<p class="note">Monthly amounts are converted to a weekly equivalent (monthly ÷ 4.345).</p>':'')+'</div>';const a=fs.map(fld);return '<div class="card"><h3>'+t+'</h3>'+(q?'<div class="qg">'+a.map(x=>'<div class="qf"><label for="'+x.id+'">'+x.l+'</label>'+x.h+'</div>').join("")+'</div>':a.map(x=>'<div class="f"><label for="'+x.id+'">'+x.l+'</label>'+x.h+'</div>').join(""))+(t==="Fixed cost allocation"?'<div class="row" style="margin-top:8px"><span>Total weekly fixed cost</span><b id="twf"></b></div>':'')+'</div>'}).join("");
+$("form").innerHTML=G.map(([t,fs,q],gi)=>{const pre=gi===2?'<details class="mtk" id="mtk"><summary><span class="mtt"><b>My truck &amp; costs</b><small class="u" id="mtS"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="note" style="margin:0 0 10px">Set these once. They are used for every load.</p>':"",post=gi===G.length-1?"</details>":"";return pre+(()=>{if(q===2)return '<div class="card"><h2>'+t+'</h2>'+fs.map(fixRow).join("")+(t==="Monthly fixed costs"?'<p class="note">Monthly amounts are converted to a weekly equivalent (monthly ÷ 4.345).</p>':'')+'</div>';const a=fs.map(fld);return '<div class="card"><h2>'+t+'</h2>'+(q?'<div class="qg">'+a.map(x=>'<div class="qf"><label for="'+x.id+'">'+x.l+'</label>'+x.h+'</div>').join("")+'</div>':a.map(x=>'<div class="f"><label for="'+x.id+'">'+x.l+'</label>'+x.h+'</div>').join(""))+(t==="Fixed cost allocation"?'<div class="row" style="margin-top:8px"><span>Total weekly fixed cost</span><b id="twf"></b></div>':'')+'</div>'})()+post}).join("");
+{const m=$("mtk");let o=!store;try{const v=localStorage.getItem("tpmt");if(v!=null)o=v==="1"}catch(e){}m.open=o;m.addEventListener("toggle",()=>{try{localStorage.setItem("tpmt",m.open?"1":"0")}catch(e){}})}
 
 const C=2*Math.PI*42;
 function ring(el,pct,color,val,label){
@@ -654,11 +733,12 @@ function render(){
   const r=calc(),neg=r.net<0,nc=neg?"var(--orange)":"var(--green)";
   const hasT=r.tg>0,reached=hasT&&r.gross>=r.tg-0.005,diff=r.gross-r.tg,isAbove=reached&&diff>=1;
   const st=r.gross<r.be-0.005?"pass":reached?(isAbove?"above":"met"):"neg";
-  const em=(e,t)=>'<span class="e">'+e+'</span> <span>'+t+'</span>';
-  const nm={pass:["⛔","Pass","Below break-even"],neg:["🤝","Negotiate","Between break-even and target"],met:["✅","Target met","Meets your target"],above:["💰","Above target","No broker negotiation needed."]}[st];
+  const em=(e,t)=>'<span>'+t+'</span>';
+  const nm={pass:["","Don't take it","Below break-even"],neg:["","Ask for more","Between break-even and target"],met:["","Take it","Meets your target"],above:["","Take it","Above your target"]}[st];
   ["dec","stk","hero"].forEach(i=>$(i).dataset.s=st);$("hero").dataset.n=neg?"-":"+";
   FXL.forEach(([a,id])=>{const e=$(id+"_e");if(e)e.textContent=per(id)==="m"?"≈ "+$$(n(id)/WK,2)+" / week":""});
   if($("twf"))$("twf").textContent=$$(r.fixW.reduce((t,i)=>t+i[1],0),2);
+  if($("mtS"))$("mtS").textContent=n("mpg")+" MPG · $"+n("diesel").toFixed(2)+"/gal · $"+n("driver").toFixed(2)+"/mi · "+$$(r.fixW.reduce((t,i)=>t+i[1],0))+"/wk";
   const nt=(r.net>0?"+":"")+$$(r.net);
   setT($("hNet"),nt);$("hMg").textContent=pc(r.margin);$("hAm").textContent=$$(r.arpm,2);$("hNp").textContent=$$(r.npm,2);
   $("vt").innerHTML=em(nm[0],nm[1]);$("vp").textContent=nm[2];
@@ -667,19 +747,36 @@ function render(){
   $("rt").innerHTML=mt("All-mile RPM",$$(r.arpm,2),0,1)+mt("Net / all mile",$$(r.npm,2),nc,1)+mt("Loaded RPM",$$(r.rate,2),0,0,"wd");
   $("rs").innerHTML=stt("Gross revenue",$$(r.gross))+stt("Total operating cost",$$(r.cost));
   const fp=r.gross?r.fuel/r.gross:0,dp=r.M?r.Dh/r.M:0,drp=r.gross?r.drv/r.gross:0;
-  const v=[["MARGIN",pc(r.margin),lvl(r.margin,r.tm,0.02)],["VS B/E",$$(r.arpm-r.beAm,2),lvl(r.arpm-r.beAm,0.3,0)],["FUEL",Math.round(fp*100)+"%",lvl(0.35-fp,0.1,0)],["DEADHEAD",Math.round(dp*100)+"%",lvl(0.25-dp,0.15,0.05)],["DRIVER",Math.round(drp*100)+"%",lvl(0.4-drp,0.1,0)]];
+  const v=[["Margin",pc(r.margin),lvl(r.margin,r.tm,0.02)],["Over break-even /mi",$$(r.arpm-r.beAm,2),lvl(r.arpm-r.beAm,0.3,0)],["Fuel, % of gross",Math.round(fp*100)+"%",lvl(0.35-fp,0.1,0)],["Deadhead, % of miles",Math.round(dp*100)+"%",lvl(0.25-dp,0.15,0.05)],["Driver, % of gross",Math.round(drp*100)+"%",lvl(0.4-drp,0.1,0)]];
   $("vit").innerHTML=v.map(x=>'<div>'+x[0]+'<b>'+x[1]+'</b><i class="dot '+x[2]+'"></i></div>').join("");
   const mx=Math.max(r.ask,r.gross)*1.08||1,pp=v=>Math.max(0,Math.min(100,v/mx*100));
   const sc=r.gross<r.be?["Below break-even","var(--orange)"]:r.gross<r.tg?["Between break-even and target","var(--blue)"]:["At or above target","var(--green)"];
   const pm=x=>r.M?'<i>'+$$(x/r.M,2)+'/mi</i>':'';
-  const GOOD='<div class="good"><span class="tg">'+(isAbove?em("💰","Above target"):em("✅","Target met"))+'</span><b class="gj">'+em("✅","Good to go")+'</b><p>Your current offer already meets or exceeds your target.</p><p class="nn">'+em("💰","No broker negotiation needed.")+'</p><div class="g2"><div><small>Current offer</small><b>'+$$(r.gross)+'</b></div><div><small>Target</small><b>'+$$(r.tg)+'</b></div></div><div class="gd">'+(isAbove?'<span class="u">+'+$$(diff)+'</span> <span>Above target</span>':'<span>On target</span>')+'</div></div>';
-  $("cta").innerHTML=(reached?GOOD:'<div class="ask"><div><span class="tg">'+em("🤝","ASK BROKER")+'</span><small>Suggested broker counter offer</small><b>'+$$(r.ask)+'</b>'+pm(r.ask)+'<p>About 5% above your good price, so you have room to negotiate.</p></div><button class="cp" id="cp" type="button" data-v="'+Math.round(r.ask)+'">Copy</button></div>')+'<div class="two"><div class="m k-be"><span class="tg">MINIMUM</span><small>Minimum I should take</small><b>'+$$(r.be)+'</b>'+pm(r.be)+'<p>Below this you lose money.</p></div><div class="m k-go"><span class="tg">GOOD PRICE</span><small>Good price</small><b>'+$$(r.tg)+'</b>'+pm(r.tg)+'<p>A good price: you reach your target margin.</p></div></div><div class="sw"><div class="sc"><i style="width:'+pp(r.be)+'%;background:var(--orange)"></i><i style="width:'+(pp(r.tg)-pp(r.be))+'%;background:var(--blue)"></i><i style="flex:1;background:var(--green)"></i></div><u style="left:'+pp(r.gross)+'%"></u></div><div class="st"><span>Your offer</span><b>'+$$(r.gross)+'</b><span style="color:'+sc[1]+'">'+sc[0]+'</span></div>';
+  const GOOD='<div class="good"><b class="gj">'+em("","No counter offer needed")+'</b><p>Your current offer already meets or exceeds your target.</p><div class="g2"><div><small>Current offer</small><b>'+$$(r.gross)+'</b></div><div><small>Target</small><b>'+$$(r.tg)+'</b></div></div><div class="gd">'+(isAbove?'<span class="u">+'+$$(diff)+'</span> <span>Above target</span>':'<span>On target</span>')+'</div></div>';
+  $("cta").innerHTML=(reached?GOOD:'<div class="ask"><div><span class="tg">'+em("","Counter offer")+'</span><small>Suggested broker counter offer</small><b>'+$$(r.ask)+'</b>'+pm(r.ask)+'<p>About 5% above your good price, so you have room to negotiate.</p></div><button class="cp" id="cp" type="button" data-v="'+Math.round(r.ask)+'">Copy</button></div>')+'<div class="two"><div class="m k-be"><span class="tg">MINIMUM</span><small>Minimum I should take</small><b>'+$$(r.be)+'</b>'+pm(r.be)+'<p>Below this you lose money.</p></div><div class="m k-go"><span class="tg">GOOD PRICE</span><small>Good price</small><b>'+$$(r.tg)+'</b>'+pm(r.tg)+'<p>A good price: you reach your target margin.</p></div></div><div class="sw"><div class="sc"><i style="width:'+pp(r.be)+'%;background:var(--orange)"></i><i style="width:'+(pp(r.tg)-pp(r.be))+'%;background:var(--blue)"></i><i style="flex:1;background:var(--green)"></i></div><u style="left:'+pp(r.gross)+'%"></u></div><div class="st"><span>Your offer</span><b>'+$$(r.gross)+'</b><span style="color:'+sc[1]+'">'+sc[0]+'</span></div>';
   const V=r.vitems.map(i=>i[1]);
   const cats=[["Fuel",V[0]],["Driver",V[1]],["Fees",V[4]+V[5]+V[6]],["Maintenance",V[2]+V[3]],["Estimated fixed cost share",r.fc],["Trip expenses",V[7]+V[8]+V[9]+V[10]+V[11]+V[12]]];
   $("bk").innerHTML=cbHTML(cats)+'<details class="dt"><summary>Details</summary>'+bkHTML(r.vitems,r.fixed,0)+'</details><p class="note">Estimated fixed cost share: a mileage-based share of your recurring fixed costs (weekly equivalent). It is not a cost that belongs to this specific load.</p>';
   if(!editId)try{const o={};document.querySelectorAll("#form input,#form select").forEach(e=>o[e.id]=e.value);localStorage.setItem("tpc3",JSON.stringify(o))}catch(e){}
+  try{renderWkx(r,st)}catch(e){}
   renderWeek();
 }
+function renderWkx(r,st){
+  const E=$("wkx");if(!E)return;
+  const cur=wkOf(iso(new Date())),wl=loads.filter(l=>!l.arch&&!l.cancelled&&wkOf(l.date)===cur&&l.id!==editId);
+  const sm=wl.reduce((t,l)=>t+(l.M||0),0),wm=r.wm||n("wmi")||5000;
+  if(!(r.M>0&&r.gross>0)){E.classList.add("hide");return}
+  E.classList.remove("hide");
+  const vl={v:2,id:9e15,date:iso(new Date()),M:r.M,L:r.L,Dh:r.Dh,gross:r.gross,cost:r.cost,net:r.net,items:r.vitems.map(i=>[i[0],i[1]]),fx:r.fixW.map(i=>[i[0],i[1],i[2]])};
+  const before=wl.length?weekPL(wl).net:null,after=weekPL(wl.concat([vl])).net,mi=sm+r.M,low=mi<wm*0.8;
+  const c=x=>x<0?"var(--orange)":"var(--green)",sg=x=>(x>0?"+":"")+$$(x);
+  let h='<h2>This load in your week</h2><div class="wkr"><div><small>This week now</small><b class="u" style="color:'+(before==null?"var(--mu)":c(before))+'">'+(before==null?"—":sg(before))+'</b></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div><small>With this load</small><b class="u" style="color:'+c(after)+'">'+sg(after)+'</b></div></div>';
+  h+='<p class="note" style="margin:8px 0 0"><span>Weekly fixed costs are spread over</span> <b class="u">'+Math.round(wm).toLocaleString()+' mi</b><span>. This week, with this load:</span> <b class="u">'+Math.round(mi).toLocaleString()+' mi</b>.</p>';
+  if(after<0&&(st==="met"||st==="above"))h+='<p class="wkw">This load beats your target, but your week is still losing money. You need more loaded miles this week to cover your fixed costs.</p>';
+  else if(low)h+='<p class="wkw">If you drive fewer miles than your weekly setting, each load must cover more fixed cost than shown here.</p>';
+  E.innerHTML=h;
+}
+document.addEventListener("input",e=>{const t=e.target;if(!t||t.type!=="number"||!t.closest("#form"))return;const w=t.closest(".in");if(!w)return;const bad=parseFloat(t.value)<0;w.classList.toggle("bad",bad);t.setAttribute("aria-invalid",bad);let m=w.parentElement.querySelector(".inerr");if(bad&&!m){m=document.createElement("p");m.className="inerr";m.setAttribute("role","alert");m.textContent=tx("Use 0 or more. Negative numbers are counted as 0.");w.insertAdjacentElement("afterend",m)}else if(!bad&&m)m.remove()},true);
 const touchInp=()=>{if(editId)return;try{localStorage.setItem("tpinpt",nowIso())}catch(e){}};
 document.querySelectorAll("input").forEach(e=>e.addEventListener("input",render));
 document.querySelectorAll("#form input").forEach(e=>e.addEventListener("input",touchInp));
@@ -689,12 +786,12 @@ $("rst").onclick=()=>{const rb=$("rst");if(!rb.dataset.arm){rb.dataset.arm="1";r
 const SECS=["p0","p1","p2","p3","p4","p5","p6","p7"];
 function setBar(id,p){const e=$(id);p=Math.max(0,Math.min(100,p||0));e.dataset.w=p;e.style.width=p+"%"}
 function barsIn(){document.querySelectorAll("#p0 [data-w]").forEach(b=>{b.style.transition="none";b.style.width="0";void b.offsetWidth;b.style.transition="";requestAnimationFrame(()=>{b.style.width=b.dataset.w+"%"})})}
-function dashIn(){document.querySelectorAll("#p0 .mi").forEach((e,i)=>{e.classList.remove("motion-in");e.style.animationDelay=Math.min(i,10)*60+"ms";void e.offsetWidth;e.classList.add("motion-in")});barsIn()}
+function dashIn(){document.querySelectorAll("#p0 .mi").forEach((e,i)=>{e.classList.remove("motion-in");e.style.animationDelay=Math.min(i,6)*30+"ms";void e.offsetWidth;e.classList.add("motion-in")});barsIn()}
 function show(id){
   SECS.forEach(p=>{const e=$(p),h=p!==id;e.classList.toggle("hide",h);if(!h){e.classList.remove("sec-in");void e.offsetWidth;if(p!=="p0")e.classList.add("sec-in")}});
   $("snav").classList.toggle("hide",id==="p0"||id==="p5");
-  document.querySelectorAll(".pill").forEach(b=>{const o=b.dataset.go===id;b.classList.toggle("on",o);if(o)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
-  {const a=document.querySelector(".snav .pill.on");if(a)try{a.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}}
+  document.querySelectorAll(".tb[data-go],.mores [data-go]").forEach(b=>{const o=b.dataset.go===id;b.classList.toggle("on",o);if(o)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  {const mo=["p3","p5","p6","p7"].includes(id);$("tbMore").classList.toggle("on",mo);moreClose()}
   if(id==="p5")renderPv();if(id==="p4")renderLoads();if(id==="p6"){renderNews();newsLoad()}if(id==="p7")renderDriver();
   if(id==="p0"){renderDash();dashIn()}
   {const on=id==="p2";$("rvb").classList.toggle("hide",!on);document.body.classList.toggle("revpad",on);if(id!=="p1")$("vil").classList.add("hide")}
@@ -747,9 +844,9 @@ function renderWeek(){
   const b=new Date(iso(new Date())+"T12:00:00");b.setDate(b.getDate()+cw*7);
   const k=wkOf(iso(b)),e=new Date(k+"T12:00:00");e.setDate(e.getDate()+6);
   const sn=snaps.find(x=>x.wid===widOf(k)),a=sn?sn.loads:loads.filter(l=>!l.arch&&wkOf(l.date)===k),P=sn?sn.P:weekPL(a);
-  let h='<div class="card"><div class="verdict"><button class="ghost" data-w="-1" aria-label="Previous week">&lsaquo;</button><h3 style="margin:0" class="u">'+fd(k)+' – '+fd(iso(e))+'</h3><button class="ghost" data-w="1" aria-label="Next week">&rsaquo;</button></div>';
+  let h='<div class="card"><div class="verdict"><button class="ghost" data-w="-1" aria-label="Previous week">&lsaquo;</button><h2 style="margin:0" class="u">'+fd(k)+' – '+fd(iso(e))+'</h2><button class="ghost" data-w="1" aria-label="Next week">&rsaquo;</button></div>';
   if(!a.length)h+='<p class="note" style="margin:12px 0 0">No loads saved this week yet.</p></div>';
-  else h+=wkTiles(P)+'</div><div class="card"><h3>Week cost breakdown</h3>'+wkBK(P)+'<p class="note">'+(sn&&P.rec?"Fixed costs were reconciled using the actual total miles driven in this week.":"Fixed costs are counted once for the whole week. Monthly costs use their weekly equivalent.")+'</p></div>';
+  else h+=wkTiles(P)+'</div><div class="card"><h2>Week cost breakdown</h2>'+wkBK(P)+'<p class="note">'+(sn&&P.rec?"Fixed costs were reconciled using the actual total miles driven in this week.":"Fixed costs are counted once for the whole week. Monthly costs use their weekly equivalent.")+'</p></div>';
   h+='<p class="note">Only saved loads are counted. Save a load on the Summary tab to add it to the week.</p>';
   $("cW").innerHTML=h;
 }
@@ -955,7 +1052,7 @@ function lStat(l){
 function ldet(l){const vi=(l.items||[]).filter(i=>i[1]>0.005),vs=vi.reduce((t,i)=>t+i[1],0),fs=l.cost-vs;return '<div style="margin-top:6px">'+vi.map(i=>'<div class="row"><span>'+i[0]+'</span><span>'+$$(i[1])+'</span></div>').join("")+(l.ffix!=null?'<div class="row"><span>Final fixed-cost share</span><span>'+$$(l.ffix)+'</span></div>':fs>0.005?'<div class="row"><span>Estimated fixed cost share</span><span>'+$$(fs)+'</span></div>':'')+'</div>'}
 function lcHTML(l,fz){
   if(l.cancelled)return lcCx(l,fz);
-  const s=fz&&l.st?l.st:lStat(l),nm={neg:"Negotiate",met:"Target met",above:"Above target",pass:"Pass"}[s],am=l.M?l.gross/l.M:0,rc=fz&&l.fnet!=null,nt=rc?l.fnet:l.net,c=nt<0?"var(--orange)":"var(--green)";
+  const s=fz&&l.st?l.st:lStat(l),nm={neg:"Below target",met:"Target met",above:"Above target",pass:"Below break-even"}[s],am=l.M?l.gross/l.M:0,rc=fz&&l.fnet!=null,nt=rc?l.fnet:l.net,c=nt<0?"var(--orange)":"var(--green)";
   const tw='';
   return '<details class="lc" data-id="'+l.id+'"'+(opn[l.id]?' open':'')+'><summary><div class="lh"><div><b class="u">'+esc(l.name)+'</b><small class="u">'+fd(l.date)+'</small></div><span class="bd s-'+s+'">'+nm+'</span></div><div class="lg">'+stt("Miles",'<span class="u">'+l.M.toLocaleString()+' mi</span>')+stt("Gross",$$(l.gross))+'<div><small>Net</small><b style="color:'+c+'">'+(nt>0?"+":"")+$$(nt)+'</b></div>'+stt("All-mile RPM",$$(am,2))+'</div></summary><div class="ld"><div class="stats">'+stt("Loaded miles",l.L.toLocaleString())+stt("Deadhead miles",l.Dh.toLocaleString())+(rc?stt("Variable cost",$$(l.vcost))+stt("Final fixed-cost share",$$(l.ffix))+stt("Final total operating cost",$$(l.fcost))+stt("Final net profit",(l.fnet>0?"+":"")+$$(l.fnet)):stt("Total operating cost",$$(l.cost)))+'</div>'+ldet(l)+(rc?'<p class="note" style="margin:6px 0 0"><span>Original estimate</span> <span class="u">'+$$(l.est.cost)+' · '+$$(l.est.net)+'</span></p>':'')+tw+cxBox(l)+'<div class="lbt noprint"><button class="ghost ed" data-a="edit" data-id="'+l.id+'">Edit</button><button class="ghost dl" data-a="del" data-id="'+l.id+'">'+(pend===l.id?"Sure?":"Delete")+'</button></div>'+(pend===l.id&&l.arch?'<p class="note noprint">Delete this archived load? The archived week will be recalculated.</p>':'')+'</div></details>';
 }
@@ -1018,7 +1115,7 @@ function renderLoads(){
   if(!ks.length){$("wk").innerHTML=mg+'<div class="card"><p class="note" style="margin:0">No saved loads yet. Enter a load, then tap Save to Loads on the Summary tab.</p></div>';return}
   $("wk").innerHTML=mg+ks.map(k=>{
     const a=g[k].sort((x,y)=>x.date<y.date?-1:1),P=weekPL(a);
-    return '<div class="card wk" data-k="'+k+'"><div class="verdict"><h3>'+fd(k)+' – '+fdy(endOf(k))+'</h3></div>'+wkTiles(P)+
+    return '<div class="card wk" data-k="'+k+'"><div class="verdict"><h2>'+fd(k)+' – '+fdy(endOf(k))+'</h2></div>'+wkTiles(P)+
     '<div class="sec">Loads</div><p class="note" style="margin:0 0 8px">Amounts next to each load are that load\'s estimate.</p>'+a.map(l=>lcHTML(l)).join("")+
     wkBK(P)+'<p class="note">Fixed costs are counted once for the whole week. Monthly costs use their weekly equivalent.</p>'+
     '<div class="wkb noprint" style="margin-top:12px"><button class="ghost" data-a="pr" data-k="'+k+'">Print</button><button class="ghost" data-a="sh" data-k="'+k+'">Share</button><button class="ghost" data-a="ar" data-k="'+k+'">Archive</button></div></div>';
@@ -1095,7 +1192,45 @@ $("ex").onclick=()=>{
   $("csv").value=t;$("csv").classList.remove("hide");
   try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="truck-loads-"+iso(new Date())+".csv";document.body.appendChild(a);a.click();a.remove()}catch(e){}
 };
-const RAW=`Load / broker name|Nombre de carga / broker|نام بار / بروکر
+const RAW=`Theme|Tema|تم
+Don't take it|No la tomes|این بار را نگیر
+Ask for more|Pide más|بیشتر بخواه
+Above your target|Por encima de tu meta|بالاتر از هدف تو
+No counter offer needed|No hace falta contraoferta|پیشنهاد متقابل لازم نیست
+Counter offer|Contraoferta|پیشنهاد متقابل
+Over break-even /mi|Sobre equilibrio /mi|بالای سربه‌سر در مایل
+Fuel, % of gross|Combustible, % del bruto|سوخت، ٪ از درآمد
+Deadhead, % of miles|Vacío, % de millas|مایل خالی، ٪ از مایل‌ها
+Driver, % of gross|Conductor, % del bruto|راننده، ٪ از درآمد
+Healthy|Sano|خوب
+Watch|Vigilar|مراقب باش
+High|Alto|بالا
+This load in your week|Esta carga en tu semana|این بار در هفته‌ی تو
+This week now|Esta semana ahora|این هفته تا الان
+With this load|Con esta carga|با این بار
+Weekly fixed costs are spread over|Los costos fijos semanales se reparten en|هزینه‌های ثابت هفتگی تقسیم می‌شوند بر
+. This week, with this load:|. Esta semana, con esta carga:|؛ این هفته با این بار:
+This load beats your target, but your week is still losing money. You need more loaded miles this week to cover your fixed costs.|Esta carga supera tu meta, pero tu semana sigue perdiendo dinero. Necesitas más millas cargadas esta semana para cubrir tus costos fijos.|این بار از هدفت بهتر است، ولی هفته‌ات هنوز ضرر می‌دهد. برای پوشش هزینه‌های ثابت این هفته به مایل بار بیشتری نیاز داری.
+If you drive fewer miles than your weekly setting, each load must cover more fixed cost than shown here.|Si manejas menos millas que tu ajuste semanal, cada carga debe cubrir más costo fijo que el que se muestra aquí.|اگر کمتر از مایل هفتگی تنظیم‌شده رانندگی کنی، هر بار باید هزینه‌ی ثابت بیشتری از این عدد را پوشش دهد.
+Use 0 or more. Negative numbers are counted as 0.|Usa 0 o más. Los números negativos cuentan como 0.|عدد ۰ یا بیشتر وارد کن. عدد منفی ۰ حساب می‌شود.
+Home|Inicio|خانه
+More|Más|بیشتر
+My truck & costs|Mi camión y costos|کامیون و هزینه‌های من
+Set these once. They are used for every load.|Configúralos una vez. Se usan en cada carga.|این‌ها را یک بار تنظیم کن؛ برای همه‌ی بارها استفاده می‌شوند.
+Example numbers|Números de ejemplo|اعداد نمونه
+Diesel prices can’t load right now. Check your connection, then open this panel again.|Los precios del diésel no cargan ahora. Revisa tu conexión y vuelve a abrir este panel.|قیمت دیزل الان بارگذاری نمی‌شود. اینترنت را بررسی کن و دوباره این پنل را باز کن.
+Advanced: use your own EIA data key|Avanzado: usa tu propia clave de datos EIA|پیشرفته: کلید داده‌ی EIA خودت
+Only needed if the built-in price service stops working.|Solo si el servicio de precios integrado deja de funcionar.|فقط وقتی لازم است که سرویس قیمت داخلی کار نکند.
+What do these numbers mean?|¿Qué significan estos números?|این اعداد یعنی چه؟
+Gross pay divided by loaded miles: what the broker pays per mile with freight.|Pago bruto dividido entre millas cargadas: lo que paga el broker por milla con carga.|درآمد کل تقسیم بر مایل‌های پر: آنچه بروکر برای هر مایل با بار می‌پردازد.
+Gross pay divided by all miles, including deadhead. This is the number to compare with your cost per mile.|Pago bruto dividido entre todas las millas, incluidas las vacías. Compáralo con tu costo por milla.|درآمد کل تقسیم بر همه‌ی مایل‌ها، با مایل خالی. این عدد را با هزینه‌ی هر مایلت مقایسه کن.
+Break-even (minimum)|Punto de equilibrio (mínimo)|سربه‌سر (حداقل)
+The lowest gross pay that covers every cost of this load. Below it you lose money.|El pago bruto más bajo que cubre todos los costos de esta carga. Por debajo pierdes dinero.|کمترین درآمدی که همه‌ی هزینه‌های این بار را پوشش می‌دهد. کمتر از آن ضرر می‌کنی.
+Target (good price)|Meta (buen precio)|هدف (قیمت خوب)
+The gross pay that reaches your target profit margin.|El pago bruto que alcanza tu margen de ganancia meta.|درآمدی که به حاشیه‌ی سود هدفت می‌رسد.
+Net profit as a percent of gross pay.|Ganancia neta como porcentaje del pago bruto.|سود خالص به‌صورت درصدی از درآمد کل.
+Empty miles driven to pick up the load. You pay for them, but nobody pays you for them.|Millas vacías para recoger la carga. Tú las pagas, pero nadie te las paga.|مایل‌هایی که خالی می‌رانی تا به بار برسی. هزینه‌اش با توست ولی کسی پولش را نمی‌دهد.
+Load / broker name|Nombre de carga / broker|نام بار / بروکر
 Date|Fecha|تاریخ
 e.g. ABC Logistics…|p. ej., ABC Logistics…|مثلاً ABC Logistics…
 Tap again to reset all inputs|Toca otra vez para restablecer todo|برای پاک‌کردن همه‌ی ورودی‌ها دوباره بزن
@@ -1497,7 +1632,45 @@ Target profit margin|Margen de ganancia meta|حاشیهٔ سود هدف
 ~/wk|/sem|/هفته`;
 const TR={es:{},fa:{},tr:{},ru:{},uz:{}},FR=[];
 RAW.split("\n").forEach(r=>{const f=r.split("|");let k=f[0];const fr=k[0]==="~";if(fr)k=k.slice(1);TR.es[k]=f[1];TR.fa[k]=f[2];if(fr)FR.push(k)});
-const RAW2=`Load / broker name|Yük / broker adı|Груз / брокер|Yuk / broker nomi
+const RAW2=`Theme|Tema|Тема|Mavzu
+Don't take it|Alma|Не берите|Olmang
+Ask for more|Daha fazla iste|Просите больше|Ko‘proq so‘rang
+Above your target|Hedefinizin üstünde|Выше вашей цели|Maqsadingizdan yuqori
+No counter offer needed|Karşı teklife gerek yok|Встречное предложение не нужно|Qarshi taklif kerak emas
+Counter offer|Karşı teklif|Встречное предложение|Qarshi taklif
+Over break-even /mi|Başa baş üstü /mil|Выше безубыточности /миля|Zararsizlikdan yuqori /mil
+Fuel, % of gross|Yakıt, brütün %'si|Топливо, % от выручки|Yoqilg‘i, yalpining %
+Deadhead, % of miles|Boş mil, millerin %'si|Порожний, % миль|Bo‘sh mil, millarning %
+Driver, % of gross|Sürücü, brütün %'si|Водитель, % от выручки|Haydovchi, yalpining %
+Healthy|Sağlıklı|Норма|Yaxshi
+Watch|Dikkat|Внимание|Kuzating
+High|Yüksek|Высоко|Yuqori
+This load in your week|Bu yük haftanızda|Этот груз в вашей неделе|Bu yuk haftangizda
+This week now|Bu hafta şu an|Неделя сейчас|Hozirgi hafta
+With this load|Bu yükle|С этим грузом|Shu yuk bilan
+Weekly fixed costs are spread over|Haftalık sabit maliyetler şuna bölünür:|Постоянные расходы недели делятся на|Haftalik doimiy xarajatlar taqsimlanadi:
+. This week, with this load:|. Bu hafta, bu yükle:|. На этой неделе с этим грузом:|. Bu hafta, shu yuk bilan:
+This load beats your target, but your week is still losing money. You need more loaded miles this week to cover your fixed costs.|Bu yük hedefinizi geçiyor ama haftanız hâlâ zararda. Sabit maliyetleri karşılamak için bu hafta daha fazla yüklü mil gerekiyor.|Этот груз выше цели, но неделя всё ещё в минусе. Чтобы покрыть постоянные расходы, нужно больше гружёных миль на этой неделе.|Bu yuk maqsadingizdan yaxshi, lekin haftangiz hali ham zararda. Doimiy xarajatlarni qoplash uchun bu hafta ko‘proq yukli mil kerak.
+If you drive fewer miles than your weekly setting, each load must cover more fixed cost than shown here.|Haftalık ayarınızdan az mil sürerseniz, her yük burada gösterilenden fazla sabit maliyet karşılamalıdır.|Если вы проезжаете меньше миль, чем указано в настройке, каждый груз должен покрывать больше постоянных расходов, чем здесь показано.|Haftalik sozlamadan kamroq yursangiz, har bir yuk bu yerda ko‘rsatilganidan ko‘proq doimiy xarajatni qoplashi kerak.
+Use 0 or more. Negative numbers are counted as 0.|0 veya daha fazla girin. Negatif sayılar 0 sayılır.|Введите 0 или больше. Отрицательные числа считаются как 0.|0 yoki undan ko‘p kiriting. Manfiy sonlar 0 hisoblanadi.
+Home|Ana sayfa|Главная|Bosh sahifa
+More|Daha fazla|Ещё|Yana
+My truck & costs|Kamyonum ve maliyetler|Мой трак и расходы|Mashinam va xarajatlar
+Set these once. They are used for every load.|Bunları bir kez ayarlayın. Her yükte kullanılır.|Задайте один раз. Они используются для каждого груза.|Bularni bir marta sozlang. Har bir yukda ishlatiladi.
+Example numbers|Örnek rakamlar|Пример|Namuna raqamlar
+Diesel prices can’t load right now. Check your connection, then open this panel again.|Dizel fiyatları şu an yüklenemiyor. Bağlantınızı kontrol edip bu paneli tekrar açın.|Цены на дизель сейчас не загружаются. Проверьте соединение и откройте панель снова.|Dizel narxlari hozir yuklanmadi. Ulanishni tekshirib, panelni qayta oching.
+Advanced: use your own EIA data key|Gelişmiş: kendi EIA veri anahtarınızı kullanın|Дополнительно: свой ключ данных EIA|Qo‘shimcha: o‘z EIA kalitingiz
+Only needed if the built-in price service stops working.|Yalnızca yerleşik fiyat hizmeti çalışmazsa gerekir.|Нужен, только если встроенный сервис цен перестанет работать.|Faqat ichki narx xizmati ishlamay qolsa kerak.
+What do these numbers mean?|Bu rakamlar ne anlama geliyor?|Что означают эти цифры?|Bu raqamlar nimani anglatadi?
+Gross pay divided by loaded miles: what the broker pays per mile with freight.|Brüt ücret bölü yüklü mil: brokerın yüklü mil başına ödediği.|Выручка, делённая на гружёные мили: сколько брокер платит за милю с грузом.|Yalpi to‘lov yukli millarga bo‘linadi: broker yukli mil uchun to‘laydigan summa.
+Gross pay divided by all miles, including deadhead. This is the number to compare with your cost per mile.|Brüt ücret bölü boş mil dahil tüm miller. Mil başına maliyetinizle bunu karşılaştırın.|Выручка, делённая на все мили, включая порожние. Сравнивайте её со своей стоимостью мили.|Yalpi to‘lov bo‘sh millar bilan birga barcha millarga bo‘linadi. Buni mil uchun xarajatingiz bilan solishtiring.
+Break-even (minimum)|Başa baş (asgari)|Безубыточность (минимум)|Zararsizlik (minimal)
+The lowest gross pay that covers every cost of this load. Below it you lose money.|Bu yükün tüm maliyetini karşılayan en düşük brüt ücret. Altında zarar edersiniz.|Наименьшая выручка, которая покрывает все расходы груза. Ниже — убыток.|Bu yukning barcha xarajatini qoplaydigan eng past yalpi to‘lov. Undan pastda zarar qilasiz.
+Target (good price)|Hedef (iyi fiyat)|Цель (хорошая цена)|Maqsad (yaxshi narx)
+The gross pay that reaches your target profit margin.|Hedef kâr marjınıza ulaşan brüt ücret.|Выручка, при которой достигается ваша целевая маржа.|Maqsadli foyda marjangizga yetadigan yalpi to‘lov.
+Net profit as a percent of gross pay.|Brüt ücretin yüzdesi olarak net kâr.|Чистая прибыль в процентах от выручки.|Sof foyda yalpi to‘lovning foizi sifatida.
+Empty miles driven to pick up the load. You pay for them, but nobody pays you for them.|Yükü almak için boş sürülen miller. Siz ödersiniz ama kimse size ödemez.|Пустые мили до погрузки. Вы за них платите, но вам за них не платят.|Yukni olish uchun bo‘sh yurilgan millar. Siz to‘laysiz, lekin sizga hech kim to‘lamaydi.
+Load / broker name|Yük / broker adı|Груз / брокер|Yuk / broker nomi
 Date|Tarih|Дата|Sana
 e.g. ABC Logistics…|örn. ABC Logistics…|напр., ABC Logistics…|masalan, ABC Logistics…
 Tap again to reset all inputs|Tüm girdileri sıfırlamak için tekrar dokunun|Нажмите ещё раз, чтобы сбросить всё|Hammasini tiklash uchun yana bosing
@@ -1926,30 +2099,30 @@ $("lang").onchange=e=>{lang=e.target.value;try{localStorage.setItem("tplang",lan
 const SB_URL="https://wduvyqhvvcxalrtcedhc.supabase.co",SB_KEY="sb_publishable_0pLjDM3yDUpnmbpeuAuv0A_IdP3pKYN";
 const PRIV_EMAIL="";
 const NWP={
-en:`<h3>Trucking news</h3><p>The News tab asks our server for a list of recent trucking headlines. The server reads public news feeds, removes duplicates and keeps what matters to drivers. That request does not include your loads, costs or account data. The headlines are saved on your device so they can be shown offline. Tapping Read more opens the publisher's own website.</p>`,
-es:`<h3>Noticias del transporte</h3><p>La pestaña Noticias pide a nuestro servidor una lista de titulares recientes del transporte. El servidor lee fuentes públicas, elimina duplicados y conserva lo importante para los conductores. Esa solicitud no incluye tus cargas, costos ni datos de cuenta. Los titulares se guardan en tu dispositivo para mostrarlos sin conexión. Al tocar Leer más se abre el sitio del medio.</p>`,
-fa:`<h3>اخبار حمل‌ونقل</h3><p>تب اخبار از سرور ما فهرست تیترهای تازه‌ی تراکینگ را می‌گیرد. سرور از منابع خبری عمومی می‌خواند، تکراری‌ها را حذف می‌کند و فقط موارد مهم برای رانندگان را نگه می‌دارد. این درخواست شامل بارها، هزینه‌ها یا اطلاعات حساب شما نیست. تیترها روی دستگاه شما ذخیره می‌شوند تا آفلاین هم نشان داده شوند. با زدن «ادامه‌ی خبر» وب‌سایت خود منبع باز می‌شود.</p>`,
-tr:`<h3>Nakliye haberleri</h3><p>Haberler sekmesi sunucumuzdan son nakliye başlıklarının listesini ister. Sunucu herkese açık haber kaynaklarını okur, tekrarları kaldırır ve sürücüler için önemli olanları tutar. Bu istek yüklerinizi, maliyetlerinizi veya hesap verilerinizi içermez. Başlıklar çevrimdışı gösterilebilsin diye cihazınıza kaydedilir. Devamını oku'ya dokunmak yayıncının kendi sitesini açar.</p>`,
-ru:`<h3>Новости грузоперевозок</h3><p>Вкладка «Новости» запрашивает у нашего сервера список свежих заголовков о грузоперевозках. Сервер читает открытые новостные ленты, убирает дубликаты и оставляет то, что важно водителям. Этот запрос не содержит ваши грузы, расходы или данные аккаунта. Заголовки сохраняются на вашем устройстве для показа офлайн. Нажатие «Читать далее» открывает сайт издания.</p>`,
-uz:`<h3>Yuk tashish yangiliklari</h3><p>Yangiliklar bo‘limi serverimizdan so‘nggi yuk tashish sarlavhalari ro‘yxatini so‘raydi. Server ochiq yangilik manbalarini o‘qiydi, takrorlarni olib tashlaydi va haydovchilar uchun muhimini qoldiradi. Bu so‘rov yuklaringiz, xarajatlaringiz yoki hisob ma’lumotlaringizni o‘z ichiga olmaydi. Sarlavhalar oflayn ko‘rsatish uchun qurilmangizda saqlanadi. «Batafsil» bosilsa, nashrning o‘z sayti ochiladi.</p>`};
+en:`<h2>Trucking news</h2><p>The News tab asks our server for a list of recent trucking headlines. The server reads public news feeds, removes duplicates and keeps what matters to drivers. That request does not include your loads, costs or account data. The headlines are saved on your device so they can be shown offline. Tapping Read more opens the publisher's own website.</p>`,
+es:`<h2>Noticias del transporte</h2><p>La pestaña Noticias pide a nuestro servidor una lista de titulares recientes del transporte. El servidor lee fuentes públicas, elimina duplicados y conserva lo importante para los conductores. Esa solicitud no incluye tus cargas, costos ni datos de cuenta. Los titulares se guardan en tu dispositivo para mostrarlos sin conexión. Al tocar Leer más se abre el sitio del medio.</p>`,
+fa:`<h2>اخبار حمل‌ونقل</h2><p>تب اخبار از سرور ما فهرست تیترهای تازه‌ی تراکینگ را می‌گیرد. سرور از منابع خبری عمومی می‌خواند، تکراری‌ها را حذف می‌کند و فقط موارد مهم برای رانندگان را نگه می‌دارد. این درخواست شامل بارها، هزینه‌ها یا اطلاعات حساب شما نیست. تیترها روی دستگاه شما ذخیره می‌شوند تا آفلاین هم نشان داده شوند. با زدن «ادامه‌ی خبر» وب‌سایت خود منبع باز می‌شود.</p>`,
+tr:`<h2>Nakliye haberleri</h2><p>Haberler sekmesi sunucumuzdan son nakliye başlıklarının listesini ister. Sunucu herkese açık haber kaynaklarını okur, tekrarları kaldırır ve sürücüler için önemli olanları tutar. Bu istek yüklerinizi, maliyetlerinizi veya hesap verilerinizi içermez. Başlıklar çevrimdışı gösterilebilsin diye cihazınıza kaydedilir. Devamını oku'ya dokunmak yayıncının kendi sitesini açar.</p>`,
+ru:`<h2>Новости грузоперевозок</h2><p>Вкладка «Новости» запрашивает у нашего сервера список свежих заголовков о грузоперевозках. Сервер читает открытые новостные ленты, убирает дубликаты и оставляет то, что важно водителям. Этот запрос не содержит ваши грузы, расходы или данные аккаунта. Заголовки сохраняются на вашем устройстве для показа офлайн. Нажатие «Читать далее» открывает сайт издания.</p>`,
+uz:`<h2>Yuk tashish yangiliklari</h2><p>Yangiliklar bo‘limi serverimizdan so‘nggi yuk tashish sarlavhalari ro‘yxatini so‘raydi. Server ochiq yangilik manbalarini o‘qiydi, takrorlarni olib tashlaydi va haydovchilar uchun muhimini qoldiradi. Bu so‘rov yuklaringiz, xarajatlaringiz yoki hisob ma’lumotlaringizni o‘z ichiga olmaydi. Sarlavhalar oflayn ko‘rsatish uchun qurilmangizda saqlanadi. «Batafsil» bosilsa, nashrning o‘z sayti ochiladi.</p>`};
 const DZP={
-en:`<h3>Live diesel prices</h3><p>If you add an EIA API key, your device requests fuel prices from the U.S. Energy Information Administration (api.eia.gov). That request includes your key, and EIA can see your IP address like any website. Your loads, costs and account data are not part of that request. Prices are saved on your device so they can be shown offline.</p>`,
-es:`<h3>Precios del diésel en vivo</h3><p>Si agregas una clave API de EIA, tu dispositivo solicita los precios del combustible a la Administración de Información de Energía de EE. UU. (api.eia.gov). Esa solicitud incluye tu clave y EIA puede ver tu dirección IP, como cualquier sitio web. Tus cargas, costos y datos de cuenta no forman parte de esa solicitud. Los precios se guardan en tu dispositivo para mostrarlos sin conexión.</p>`,
-fa:`<h3>قیمت زنده‌ی دیزل</h3><p>اگر کلید API سازمان EIA را اضافه کنید، دستگاه شما قیمت سوخت را از اداره‌ی اطلاعات انرژی آمریکا (api.eia.gov) درخواست می‌کند. این درخواست شامل کلید شماست و EIA مانند هر وب‌سایت دیگری می‌تواند نشانی IP شما را ببیند. بارها، هزینه‌ها و اطلاعات حساب شما جزو این درخواست نیستند. قیمت‌ها روی دستگاه شما ذخیره می‌شوند تا بدون اینترنت هم نمایش داده شوند.</p>`,
-tr:`<h3>Canlı dizel fiyatları</h3><p>Bir EIA API anahtarı eklerseniz cihazınız yakıt fiyatlarını ABD Enerji Bilgi İdaresi'nden (api.eia.gov) ister. Bu istek anahtarınızı içerir ve EIA, her web sitesi gibi IP adresinizi görebilir. Yükleriniz, maliyetleriniz ve hesap verileriniz bu isteğin parçası değildir. Fiyatlar çevrimdışı gösterilebilmesi için cihazınızda saklanır.</p>`,
-ru:`<h3>Актуальные цены на дизель</h3><p>Если вы добавите ключ EIA API, ваше устройство запрашивает цены на топливо у Управления энергетической информации США (api.eia.gov). Запрос содержит ваш ключ, а EIA, как и любой сайт, видит ваш IP-адрес. Ваши грузы, расходы и данные аккаунта в этот запрос не входят. Цены сохраняются на устройстве, чтобы их можно было показать офлайн.</p>`,
-uz:`<h3>Jonli dizel narxlari</h3><p>EIA API kalitini qo‘shsangiz, qurilmangiz yoqilg‘i narxlarini AQSH Energetika axboroti boshqarmasidan (api.eia.gov) so‘raydi. So‘rovda kalitingiz bor va EIA har qanday sayt kabi IP manzilingizni ko‘ra oladi. Yuklaringiz, xarajatlaringiz va hisob ma’lumotlaringiz bu so‘rovga kirmaydi. Narxlar oflayn ko‘rsatish uchun qurilmangizda saqlanadi.</p>`};
-const PV={en:`<h3>Privacy</h3><p>Last updated: October 20, 2026</p><h3>What this app does</h3><p>Truck Profit &amp; Rate Calculator helps you estimate the profit on a load. The figures are estimates, not financial or legal advice.</p><h3>What we store</h3><ul><li>On your device: your inputs, saved loads (date, name, revenue, costs, miles) and language choice, in your browser’s local storage.</li><li>If you create an account: your email address and password, plus a copy of your inputs and saved loads so they follow you to other devices.</li></ul><h3>What we do not collect</h3><p>No location, contacts, photos, advertising or analytics trackers. We do not sell your data or share it for advertising.</p><h3>Who handles your data</h3><ul><li>Supabase hosts sign-in and the database. Passwords are handled by Supabase and are never visible to the app owner. Each account can only read and write its own data.</li><li>GitHub Pages hosts the app and may log visitor IP addresses.</li><li>Google Fonts supplies the typeface and receives your IP address when it loads.</li></ul><h3>Your choices</h3><ul><li>Delete any load in the Loads tab at any time.</li><li>Download your data with Export CSV.</li><li>Sign out to stop syncing. Local data stays on your device until you clear the site data in your browser.</li><li>To delete your account and cloud data, contact the app owner.{C}</li></ul><h3>Security</h3><p>Data is sent over HTTPS. No online service is perfectly secure, so do not type sensitive details such as bank or ID numbers into load names.</p><h3>Children</h3><p>The app is for business use by adults and is not directed to children under 13.</p><h3>Changes</h3><p>This page may be updated. The date above shows the latest version.</p>`,
-fa:`<h3>حریم خصوصی</h3><p>آخرین به‌روزرسانی: ۲۰ اکتبر ۲۰۲۶</p><h3>این اپ چه می‌کند</h3><p>اپ Truck Profit &amp; Rate Calculator به شما کمک می‌کند سود هر بار را تخمین بزنید. اعداد فقط تخمینی‌اند و مشاورهٔ مالی یا حقوقی نیستند.</p><h3>چه چیزی ذخیره می‌شود</h3><ul><li>روی دستگاه شما: ورودی‌ها، بارهای ذخیره‌شده (تاریخ، نام، درآمد، هزینه‌ها، مایل) و زبان انتخابی، در حافظهٔ محلی مرورگر.</li><li>اگر حساب بسازید: ایمیل و رمز عبور، به‌علاوهٔ یک نسخه از ورودی‌ها و بارهای ذخیره‌شده تا روی دستگاه‌های دیگر هم در دسترس باشند.</li></ul><h3>چه چیزی جمع‌آوری نمی‌شود</h3><p>موقعیت مکانی، مخاطبین، عکس، تبلیغات یا ابزار ردیابی و تحلیل نداریم. داده‌های شما فروخته یا برای تبلیغات به اشتراک گذاشته نمی‌شود.</p><h3>چه کسانی داده را نگه می‌دارند</h3><ul><li>Supabase ورود و پایگاه‌داده را میزبانی می‌کند. رمز عبور را Supabase مدیریت می‌کند و صاحب اپ آن را نمی‌بیند. هر حساب فقط به دادهٔ خودش دسترسی دارد.</li><li>GitHub Pages اپ را میزبانی می‌کند و ممکن است آدرس IP بازدیدکنندگان را ثبت کند.</li><li>Google Fonts فونت را می‌دهد و هنگام بارگذاری، آدرس IP شما را دریافت می‌کند.</li></ul><h3>اختیارات شما</h3><ul><li>هر زمان می‌توانید یک بار را در تب بارها حذف کنید.</li><li>با Export CSV از اطلاعات خود خروجی بگیرید.</li><li>با Sign out همگام‌سازی متوقف می‌شود. دادهٔ محلی روی دستگاه می‌ماند تا دادهٔ سایت را پاک کنید.</li><li>برای حذف حساب و داده‌های آنلاین، با صاحب اپ تماس بگیرید.{C}</li></ul><h3>امنیت</h3><p>داده‌ها از طریق HTTPS ارسال می‌شوند. هیچ سرویس آنلاینی کاملاً بی‌خطر نیست، پس اطلاعات حساس مثل شمارهٔ بانکی یا مدارک را در نام بار ننویسید.</p><h3>کودکان</h3><p>این اپ برای استفادهٔ تجاری بزرگسالان است و برای کودکان زیر ۱۳ سال نیست.</p><h3>تغییرات</h3><p>این صفحه ممکن است به‌روزرسانی شود و تاریخ بالا آخرین نسخه را نشان می‌دهد.</p>`,
-es:`<h3>Privacidad</h3><p>Última actualización: 20 de octubre de 2026</p><h3>Qué hace esta app</h3><p>Truck Profit &amp; Rate Calculator te ayuda a estimar la ganancia de una carga. Las cifras son estimaciones, no asesoría financiera ni legal.</p><h3>Qué guardamos</h3><ul><li>En tu dispositivo: tus datos ingresados, las cargas guardadas (fecha, nombre, ingresos, costos, millas) y el idioma elegido, en el almacenamiento local de tu navegador.</li><li>Si creas una cuenta: tu correo electrónico y contraseña, además de una copia de tus datos ingresados y de tus cargas guardadas para que te acompañen en otros dispositivos.</li></ul><h3>Qué no recopilamos</h3><p>Sin ubicación, contactos, fotos, publicidad ni rastreadores de analítica. No vendemos tus datos ni los compartimos con fines publicitarios.</p><h3>Quién maneja tus datos</h3><ul><li>Supabase aloja el inicio de sesión y la base de datos. Supabase gestiona las contraseñas y el dueño de la app nunca puede verlas. Cada cuenta solo puede leer y escribir sus propios datos.</li><li>GitHub Pages aloja la app y puede registrar las direcciones IP de los visitantes.</li><li>Google Fonts proporciona la tipografía y recibe tu dirección IP cuando se carga.</li></ul><h3>Tus opciones</h3><ul><li>Elimina cualquier carga en la pestaña Cargas en cualquier momento.</li><li>Descarga tus datos con Export CSV.</li><li>Cierra sesión para detener la sincronización. Los datos locales permanecen en tu dispositivo hasta que borres los datos del sitio en tu navegador.</li><li>Para eliminar tu cuenta y tus datos en la nube, comunícate con el dueño de la app.{C}</li></ul><h3>Seguridad</h3><p>Los datos se envían por HTTPS. Ningún servicio en línea es perfectamente seguro, así que no escribas datos sensibles, como números bancarios o de identificación, en los nombres de las cargas.</p><h3>Menores</h3><p>La app es para uso comercial de adultos y no está dirigida a menores de 13 años.</p><h3>Cambios</h3><p>Esta página puede actualizarse. La fecha de arriba indica la versión más reciente.</p>`,
-tr:`<h3>Gizlilik</h3><p>Son güncelleme: 20 Ekim 2026</p><h3>Bu uygulama ne yapar</h3><p>Truck Profit &amp; Rate Calculator, bir yükün kârını tahmin etmenize yardımcı olur. Rakamlar tahmindir; finansal veya hukuki tavsiye değildir.</p><h3>Neleri saklıyoruz</h3><ul><li>Cihazınızda: girdiğiniz değerler, kayıtlı yükler (tarih, ad, gelir, giderler, mil) ve dil seçiminiz, tarayıcınızın yerel depolama alanında.</li><li>Hesap oluşturursanız: e-posta adresiniz ve şifreniz ile girdilerinizin ve kayıtlı yüklerinizin bir kopyası; böylece diğer cihazlarınızda da erişebilirsiniz.</li></ul><h3>Neleri toplamıyoruz</h3><p>Konum, kişiler, fotoğraflar, reklam veya analiz izleyicileri yoktur. Verilerinizi satmayız ve reklam amacıyla paylaşmayız.</p><h3>Verilerinizi kim işler</h3><ul><li>Supabase, oturum açmayı ve veritabanını barındırır. Şifreleri Supabase yönetir ve uygulama sahibi bunları asla göremez. Her hesap yalnızca kendi verilerini okuyabilir ve yazabilir.</li><li>GitHub Pages uygulamayı barındırır ve ziyaretçi IP adreslerini kaydedebilir.</li><li>Google Fonts yazı tipini sağlar ve yüklendiğinde IP adresinizi alır.</li></ul><h3>Seçimleriniz</h3><ul><li>Yükler sekmesinden istediğiniz yükü istediğiniz zaman silebilirsiniz.</li><li>Verilerinizi Export CSV ile indirebilirsiniz.</li><li>Eşitlemeyi durdurmak için oturumu kapatın. Yerel veriler, tarayıcınızdaki site verilerini temizleyene kadar cihazınızda kalır.</li><li>Hesabınızı ve bulut verilerinizi silmek için uygulama sahibiyle iletişime geçin.{C}</li></ul><h3>Güvenlik</h3><p>Veriler HTTPS üzerinden gönderilir. Hiçbir çevrimiçi hizmet mükemmel derecede güvenli değildir; bu yüzden banka veya kimlik numarası gibi hassas bilgileri yük adlarına yazmayın.</p><h3>Çocuklar</h3><p>Uygulama yetişkinlerin ticari kullanımı içindir ve 13 yaşın altındaki çocuklara yönelik değildir.</p><h3>Değişiklikler</h3><p>Bu sayfa güncellenebilir. Yukarıdaki tarih en son sürümü gösterir.</p>`,
-ru:`<h3>Конфиденциальность</h3><p>Последнее обновление: 20 октября 2026 г.</p><h3>Что делает это приложение</h3><p>Truck Profit &amp; Rate Calculator помогает оценить прибыль по грузу. Цифры являются оценками, а не финансовой или юридической консультацией.</p><h3>Что мы храним</h3><ul><li>На вашем устройстве: введённые данные, сохранённые грузы (дата, название, выручка, расходы, мили) и выбранный язык — в локальном хранилище вашего браузера.</li><li>Если вы создаёте аккаунт: ваш адрес электронной почты и пароль, а также копию введённых данных и сохранённых грузов, чтобы они были доступны на других устройствах.</li></ul><h3>Что мы не собираем</h3><p>Никакой геолокации, контактов, фотографий, рекламных или аналитических трекеров. Мы не продаём ваши данные и не передаём их для рекламы.</p><h3>Кто обрабатывает ваши данные</h3><ul><li>Supabase обеспечивает вход и базу данных. Паролями управляет Supabase, и владелец приложения никогда их не видит. Каждый аккаунт может читать и записывать только собственные данные.</li><li>GitHub Pages размещает приложение и может записывать IP-адреса посетителей.</li><li>Google Fonts предоставляет шрифт и получает ваш IP-адрес при загрузке.</li></ul><h3>Ваш выбор</h3><ul><li>Вы можете в любой момент удалить любой груз на вкладке «Грузы».</li><li>Скачайте свои данные с помощью Export CSV.</li><li>Выйдите из аккаунта, чтобы остановить синхронизацию. Локальные данные остаются на устройстве, пока вы не очистите данные сайта в браузере.</li><li>Чтобы удалить аккаунт и облачные данные, свяжитесь с владельцем приложения.{C}</li></ul><h3>Безопасность</h3><p>Данные передаются по протоколу HTTPS. Ни один онлайн-сервис не бывает абсолютно безопасным, поэтому не вводите в названия грузов конфиденциальные сведения, например банковские реквизиты или номера документов.</p><h3>Дети</h3><p>Приложение предназначено для коммерческого использования взрослыми и не рассчитано на детей младше 13 лет.</p><h3>Изменения</h3><p>Эта страница может обновляться. Дата вверху показывает последнюю версию.</p>`,
-uz:`<h3>Maxfiylik</h3><p>Oxirgi yangilanish: 2026-yil 20-oktabr</p><h3>Bu ilova nima qiladi</h3><p>Truck Profit &amp; Rate Calculator yuk boʻyicha foydani taxmin qilishga yordam beradi. Raqamlar taxminiy boʻlib, moliyaviy yoki huquqiy maslahat hisoblanmaydi.</p><h3>Biz nimalarni saqlaymiz</h3><ul><li>Qurilmangizda: kiritgan maʼlumotlaringiz, saqlangan yuklar (sana, nom, daromad, xarajatlar, mil) va tanlangan til — brauzeringizning lokal xotirasida.</li><li>Hisob yaratsangiz: elektron pochta manzilingiz va parolingiz, shuningdek kiritilgan maʼlumotlar va saqlangan yuklaringizning nusxasi, ular boshqa qurilmalaringizda ham boʻlishi uchun.</li></ul><h3>Biz nimalarni yigʻmaymiz</h3><p>Joylashuv, kontaktlar, rasmlar, reklama yoki tahlil kuzatuvchilari yoʻq. Maʼlumotlaringizni sotmaymiz va reklama maqsadida ulashmaymiz.</p><h3>Maʼlumotlaringizni kim qayta ishlaydi</h3><ul><li>Supabase tizimga kirish va maʼlumotlar bazasini joylashtiradi. Parollarni Supabase boshqaradi va ilova egasi ularni hech qachon koʻra olmaydi. Har bir hisob faqat oʻz maʼlumotlarini oʻqiy va yoza oladi.</li><li>GitHub Pages ilovani joylashtiradi va tashrif buyuruvchilarning IP-manzillarini qayd etishi mumkin.</li><li>Google Fonts shriftni taqdim etadi va yuklanganda IP-manzilingizni oladi.</li></ul><h3>Sizning tanlovlaringiz</h3><ul><li>Yuklar boʻlimidan istalgan yukni istalgan vaqtda oʻchirishingiz mumkin.</li><li>Maʼlumotlaringizni Export CSV orqali yuklab oling.</li><li>Sinxronlashni toʻxtatish uchun tizimdan chiqing. Lokal maʼlumotlar brauzerdagi sayt maʼlumotlarini tozalamaguningizcha qurilmangizda qoladi.</li><li>Hisobingiz va bulutdagi maʼlumotlaringizni oʻchirish uchun ilova egasi bilan bogʻlaning.{C}</li></ul><h3>Xavfsizlik</h3><p>Maʼlumotlar HTTPS orqali yuboriladi. Hech bir onlayn xizmat mutlaqo xavfsiz emas, shuning uchun yuk nomlariga bank yoki shaxsni tasdiqlovchi raqamlar kabi maxfiy maʼlumotlarni yozmang.</p><h3>Bolalar</h3><p>Ilova kattalarning tijoriy foydalanishi uchun moʻljallangan va 13 yoshgacha boʻlgan bolalarga qaratilmagan.</p><h3>Oʻzgarishlar</h3><p>Bu sahifa yangilanishi mumkin. Yuqoridagi sana eng soʻnggi versiyani koʻrsatadi.</p>`};
+en:`<h2>Live diesel prices</h2><p>If you add an EIA API key, your device requests fuel prices from the U.S. Energy Information Administration (api.eia.gov). That request includes your key, and EIA can see your IP address like any website. Your loads, costs and account data are not part of that request. Prices are saved on your device so they can be shown offline.</p>`,
+es:`<h2>Precios del diésel en vivo</h2><p>Si agregas una clave API de EIA, tu dispositivo solicita los precios del combustible a la Administración de Información de Energía de EE. UU. (api.eia.gov). Esa solicitud incluye tu clave y EIA puede ver tu dirección IP, como cualquier sitio web. Tus cargas, costos y datos de cuenta no forman parte de esa solicitud. Los precios se guardan en tu dispositivo para mostrarlos sin conexión.</p>`,
+fa:`<h2>قیمت زنده‌ی دیزل</h2><p>اگر کلید API سازمان EIA را اضافه کنید، دستگاه شما قیمت سوخت را از اداره‌ی اطلاعات انرژی آمریکا (api.eia.gov) درخواست می‌کند. این درخواست شامل کلید شماست و EIA مانند هر وب‌سایت دیگری می‌تواند نشانی IP شما را ببیند. بارها، هزینه‌ها و اطلاعات حساب شما جزو این درخواست نیستند. قیمت‌ها روی دستگاه شما ذخیره می‌شوند تا بدون اینترنت هم نمایش داده شوند.</p>`,
+tr:`<h2>Canlı dizel fiyatları</h2><p>Bir EIA API anahtarı eklerseniz cihazınız yakıt fiyatlarını ABD Enerji Bilgi İdaresi'nden (api.eia.gov) ister. Bu istek anahtarınızı içerir ve EIA, her web sitesi gibi IP adresinizi görebilir. Yükleriniz, maliyetleriniz ve hesap verileriniz bu isteğin parçası değildir. Fiyatlar çevrimdışı gösterilebilmesi için cihazınızda saklanır.</p>`,
+ru:`<h2>Актуальные цены на дизель</h2><p>Если вы добавите ключ EIA API, ваше устройство запрашивает цены на топливо у Управления энергетической информации США (api.eia.gov). Запрос содержит ваш ключ, а EIA, как и любой сайт, видит ваш IP-адрес. Ваши грузы, расходы и данные аккаунта в этот запрос не входят. Цены сохраняются на устройстве, чтобы их можно было показать офлайн.</p>`,
+uz:`<h2>Jonli dizel narxlari</h2><p>EIA API kalitini qo‘shsangiz, qurilmangiz yoqilg‘i narxlarini AQSH Energetika axboroti boshqarmasidan (api.eia.gov) so‘raydi. So‘rovda kalitingiz bor va EIA har qanday sayt kabi IP manzilingizni ko‘ra oladi. Yuklaringiz, xarajatlaringiz va hisob ma’lumotlaringiz bu so‘rovga kirmaydi. Narxlar oflayn ko‘rsatish uchun qurilmangizda saqlanadi.</p>`};
+const PV={en:`<h2>Privacy</h2><p>Last updated: October 20, 2026</p><h2>What this app does</h2><p>Truck Profit &amp; Rate Calculator helps you estimate the profit on a load. The figures are estimates, not financial or legal advice.</p><h2>What we store</h2><ul><li>On your device: your inputs, saved loads (date, name, revenue, costs, miles) and language choice, in your browser’s local storage.</li><li>If you create an account: your email address and password, plus a copy of your inputs and saved loads so they follow you to other devices.</li></ul><h2>What we do not collect</h2><p>No location, contacts, photos, advertising or analytics trackers. We do not sell your data or share it for advertising.</p><h2>Who handles your data</h2><ul><li>Supabase hosts sign-in and the database. Passwords are handled by Supabase and are never visible to the app owner. Each account can only read and write its own data.</li><li>GitHub Pages hosts the app and may log visitor IP addresses.</li><li>Google Fonts supplies the typeface and receives your IP address when it loads.</li></ul><h2>Your choices</h2><ul><li>Delete any load in the Loads tab at any time.</li><li>Download your data with Export CSV.</li><li>Sign out to stop syncing. Local data stays on your device until you clear the site data in your browser.</li><li>To delete your account and cloud data, contact the app owner.{C}</li></ul><h2>Security</h2><p>Data is sent over HTTPS. No online service is perfectly secure, so do not type sensitive details such as bank or ID numbers into load names.</p><h2>Children</h2><p>The app is for business use by adults and is not directed to children under 13.</p><h2>Changes</h2><p>This page may be updated. The date above shows the latest version.</p>`,
+fa:`<h2>حریم خصوصی</h2><p>آخرین به‌روزرسانی: ۲۰ اکتبر ۲۰۲۶</p><h2>این اپ چه می‌کند</h2><p>اپ Truck Profit &amp; Rate Calculator به شما کمک می‌کند سود هر بار را تخمین بزنید. اعداد فقط تخمینی‌اند و مشاورهٔ مالی یا حقوقی نیستند.</p><h2>چه چیزی ذخیره می‌شود</h2><ul><li>روی دستگاه شما: ورودی‌ها، بارهای ذخیره‌شده (تاریخ، نام، درآمد، هزینه‌ها، مایل) و زبان انتخابی، در حافظهٔ محلی مرورگر.</li><li>اگر حساب بسازید: ایمیل و رمز عبور، به‌علاوهٔ یک نسخه از ورودی‌ها و بارهای ذخیره‌شده تا روی دستگاه‌های دیگر هم در دسترس باشند.</li></ul><h2>چه چیزی جمع‌آوری نمی‌شود</h2><p>موقعیت مکانی، مخاطبین، عکس، تبلیغات یا ابزار ردیابی و تحلیل نداریم. داده‌های شما فروخته یا برای تبلیغات به اشتراک گذاشته نمی‌شود.</p><h2>چه کسانی داده را نگه می‌دارند</h2><ul><li>Supabase ورود و پایگاه‌داده را میزبانی می‌کند. رمز عبور را Supabase مدیریت می‌کند و صاحب اپ آن را نمی‌بیند. هر حساب فقط به دادهٔ خودش دسترسی دارد.</li><li>GitHub Pages اپ را میزبانی می‌کند و ممکن است آدرس IP بازدیدکنندگان را ثبت کند.</li><li>Google Fonts فونت را می‌دهد و هنگام بارگذاری، آدرس IP شما را دریافت می‌کند.</li></ul><h2>اختیارات شما</h2><ul><li>هر زمان می‌توانید یک بار را در تب بارها حذف کنید.</li><li>با Export CSV از اطلاعات خود خروجی بگیرید.</li><li>با Sign out همگام‌سازی متوقف می‌شود. دادهٔ محلی روی دستگاه می‌ماند تا دادهٔ سایت را پاک کنید.</li><li>برای حذف حساب و داده‌های آنلاین، با صاحب اپ تماس بگیرید.{C}</li></ul><h2>امنیت</h2><p>داده‌ها از طریق HTTPS ارسال می‌شوند. هیچ سرویس آنلاینی کاملاً بی‌خطر نیست، پس اطلاعات حساس مثل شمارهٔ بانکی یا مدارک را در نام بار ننویسید.</p><h2>کودکان</h2><p>این اپ برای استفادهٔ تجاری بزرگسالان است و برای کودکان زیر ۱۳ سال نیست.</p><h2>تغییرات</h2><p>این صفحه ممکن است به‌روزرسانی شود و تاریخ بالا آخرین نسخه را نشان می‌دهد.</p>`,
+es:`<h2>Privacidad</h2><p>Última actualización: 20 de octubre de 2026</p><h2>Qué hace esta app</h2><p>Truck Profit &amp; Rate Calculator te ayuda a estimar la ganancia de una carga. Las cifras son estimaciones, no asesoría financiera ni legal.</p><h2>Qué guardamos</h2><ul><li>En tu dispositivo: tus datos ingresados, las cargas guardadas (fecha, nombre, ingresos, costos, millas) y el idioma elegido, en el almacenamiento local de tu navegador.</li><li>Si creas una cuenta: tu correo electrónico y contraseña, además de una copia de tus datos ingresados y de tus cargas guardadas para que te acompañen en otros dispositivos.</li></ul><h2>Qué no recopilamos</h2><p>Sin ubicación, contactos, fotos, publicidad ni rastreadores de analítica. No vendemos tus datos ni los compartimos con fines publicitarios.</p><h2>Quién maneja tus datos</h2><ul><li>Supabase aloja el inicio de sesión y la base de datos. Supabase gestiona las contraseñas y el dueño de la app nunca puede verlas. Cada cuenta solo puede leer y escribir sus propios datos.</li><li>GitHub Pages aloja la app y puede registrar las direcciones IP de los visitantes.</li><li>Google Fonts proporciona la tipografía y recibe tu dirección IP cuando se carga.</li></ul><h2>Tus opciones</h2><ul><li>Elimina cualquier carga en la pestaña Cargas en cualquier momento.</li><li>Descarga tus datos con Export CSV.</li><li>Cierra sesión para detener la sincronización. Los datos locales permanecen en tu dispositivo hasta que borres los datos del sitio en tu navegador.</li><li>Para eliminar tu cuenta y tus datos en la nube, comunícate con el dueño de la app.{C}</li></ul><h2>Seguridad</h2><p>Los datos se envían por HTTPS. Ningún servicio en línea es perfectamente seguro, así que no escribas datos sensibles, como números bancarios o de identificación, en los nombres de las cargas.</p><h2>Menores</h2><p>La app es para uso comercial de adultos y no está dirigida a menores de 13 años.</p><h2>Cambios</h2><p>Esta página puede actualizarse. La fecha de arriba indica la versión más reciente.</p>`,
+tr:`<h2>Gizlilik</h2><p>Son güncelleme: 20 Ekim 2026</p><h2>Bu uygulama ne yapar</h2><p>Truck Profit &amp; Rate Calculator, bir yükün kârını tahmin etmenize yardımcı olur. Rakamlar tahmindir; finansal veya hukuki tavsiye değildir.</p><h2>Neleri saklıyoruz</h2><ul><li>Cihazınızda: girdiğiniz değerler, kayıtlı yükler (tarih, ad, gelir, giderler, mil) ve dil seçiminiz, tarayıcınızın yerel depolama alanında.</li><li>Hesap oluşturursanız: e-posta adresiniz ve şifreniz ile girdilerinizin ve kayıtlı yüklerinizin bir kopyası; böylece diğer cihazlarınızda da erişebilirsiniz.</li></ul><h2>Neleri toplamıyoruz</h2><p>Konum, kişiler, fotoğraflar, reklam veya analiz izleyicileri yoktur. Verilerinizi satmayız ve reklam amacıyla paylaşmayız.</p><h2>Verilerinizi kim işler</h2><ul><li>Supabase, oturum açmayı ve veritabanını barındırır. Şifreleri Supabase yönetir ve uygulama sahibi bunları asla göremez. Her hesap yalnızca kendi verilerini okuyabilir ve yazabilir.</li><li>GitHub Pages uygulamayı barındırır ve ziyaretçi IP adreslerini kaydedebilir.</li><li>Google Fonts yazı tipini sağlar ve yüklendiğinde IP adresinizi alır.</li></ul><h2>Seçimleriniz</h2><ul><li>Yükler sekmesinden istediğiniz yükü istediğiniz zaman silebilirsiniz.</li><li>Verilerinizi Export CSV ile indirebilirsiniz.</li><li>Eşitlemeyi durdurmak için oturumu kapatın. Yerel veriler, tarayıcınızdaki site verilerini temizleyene kadar cihazınızda kalır.</li><li>Hesabınızı ve bulut verilerinizi silmek için uygulama sahibiyle iletişime geçin.{C}</li></ul><h2>Güvenlik</h2><p>Veriler HTTPS üzerinden gönderilir. Hiçbir çevrimiçi hizmet mükemmel derecede güvenli değildir; bu yüzden banka veya kimlik numarası gibi hassas bilgileri yük adlarına yazmayın.</p><h2>Çocuklar</h2><p>Uygulama yetişkinlerin ticari kullanımı içindir ve 13 yaşın altındaki çocuklara yönelik değildir.</p><h2>Değişiklikler</h2><p>Bu sayfa güncellenebilir. Yukarıdaki tarih en son sürümü gösterir.</p>`,
+ru:`<h2>Конфиденциальность</h2><p>Последнее обновление: 20 октября 2026 г.</p><h2>Что делает это приложение</h2><p>Truck Profit &amp; Rate Calculator помогает оценить прибыль по грузу. Цифры являются оценками, а не финансовой или юридической консультацией.</p><h2>Что мы храним</h2><ul><li>На вашем устройстве: введённые данные, сохранённые грузы (дата, название, выручка, расходы, мили) и выбранный язык — в локальном хранилище вашего браузера.</li><li>Если вы создаёте аккаунт: ваш адрес электронной почты и пароль, а также копию введённых данных и сохранённых грузов, чтобы они были доступны на других устройствах.</li></ul><h2>Что мы не собираем</h2><p>Никакой геолокации, контактов, фотографий, рекламных или аналитических трекеров. Мы не продаём ваши данные и не передаём их для рекламы.</p><h2>Кто обрабатывает ваши данные</h2><ul><li>Supabase обеспечивает вход и базу данных. Паролями управляет Supabase, и владелец приложения никогда их не видит. Каждый аккаунт может читать и записывать только собственные данные.</li><li>GitHub Pages размещает приложение и может записывать IP-адреса посетителей.</li><li>Google Fonts предоставляет шрифт и получает ваш IP-адрес при загрузке.</li></ul><h2>Ваш выбор</h2><ul><li>Вы можете в любой момент удалить любой груз на вкладке «Грузы».</li><li>Скачайте свои данные с помощью Export CSV.</li><li>Выйдите из аккаунта, чтобы остановить синхронизацию. Локальные данные остаются на устройстве, пока вы не очистите данные сайта в браузере.</li><li>Чтобы удалить аккаунт и облачные данные, свяжитесь с владельцем приложения.{C}</li></ul><h2>Безопасность</h2><p>Данные передаются по протоколу HTTPS. Ни один онлайн-сервис не бывает абсолютно безопасным, поэтому не вводите в названия грузов конфиденциальные сведения, например банковские реквизиты или номера документов.</p><h2>Дети</h2><p>Приложение предназначено для коммерческого использования взрослыми и не рассчитано на детей младше 13 лет.</p><h2>Изменения</h2><p>Эта страница может обновляться. Дата вверху показывает последнюю версию.</p>`,
+uz:`<h2>Maxfiylik</h2><p>Oxirgi yangilanish: 2026-yil 20-oktabr</p><h2>Bu ilova nima qiladi</h2><p>Truck Profit &amp; Rate Calculator yuk boʻyicha foydani taxmin qilishga yordam beradi. Raqamlar taxminiy boʻlib, moliyaviy yoki huquqiy maslahat hisoblanmaydi.</p><h2>Biz nimalarni saqlaymiz</h2><ul><li>Qurilmangizda: kiritgan maʼlumotlaringiz, saqlangan yuklar (sana, nom, daromad, xarajatlar, mil) va tanlangan til — brauzeringizning lokal xotirasida.</li><li>Hisob yaratsangiz: elektron pochta manzilingiz va parolingiz, shuningdek kiritilgan maʼlumotlar va saqlangan yuklaringizning nusxasi, ular boshqa qurilmalaringizda ham boʻlishi uchun.</li></ul><h2>Biz nimalarni yigʻmaymiz</h2><p>Joylashuv, kontaktlar, rasmlar, reklama yoki tahlil kuzatuvchilari yoʻq. Maʼlumotlaringizni sotmaymiz va reklama maqsadida ulashmaymiz.</p><h2>Maʼlumotlaringizni kim qayta ishlaydi</h2><ul><li>Supabase tizimga kirish va maʼlumotlar bazasini joylashtiradi. Parollarni Supabase boshqaradi va ilova egasi ularni hech qachon koʻra olmaydi. Har bir hisob faqat oʻz maʼlumotlarini oʻqiy va yoza oladi.</li><li>GitHub Pages ilovani joylashtiradi va tashrif buyuruvchilarning IP-manzillarini qayd etishi mumkin.</li><li>Google Fonts shriftni taqdim etadi va yuklanganda IP-manzilingizni oladi.</li></ul><h2>Sizning tanlovlaringiz</h2><ul><li>Yuklar boʻlimidan istalgan yukni istalgan vaqtda oʻchirishingiz mumkin.</li><li>Maʼlumotlaringizni Export CSV orqali yuklab oling.</li><li>Sinxronlashni toʻxtatish uchun tizimdan chiqing. Lokal maʼlumotlar brauzerdagi sayt maʼlumotlarini tozalamaguningizcha qurilmangizda qoladi.</li><li>Hisobingiz va bulutdagi maʼlumotlaringizni oʻchirish uchun ilova egasi bilan bogʻlaning.{C}</li></ul><h2>Xavfsizlik</h2><p>Maʼlumotlar HTTPS orqali yuboriladi. Hech bir onlayn xizmat mutlaqo xavfsiz emas, shuning uchun yuk nomlariga bank yoki shaxsni tasdiqlovchi raqamlar kabi maxfiy maʼlumotlarni yozmang.</p><h2>Bolalar</h2><p>Ilova kattalarning tijoriy foydalanishi uchun moʻljallangan va 13 yoshgacha boʻlgan bolalarga qaratilmagan.</p><h2>Oʻzgarishlar</h2><p>Bu sahifa yangilanishi mumkin. Yuqoridagi sana eng soʻnggi versiyani koʻrsatadi.</p>`};
 function renderPv(){const privacy=(PV[lang]||PV.en)+(DZP[lang]||DZP.en)+(NWP[lang]||NWP.en);$("pv").innerHTML=privacy.replace("{C}",PRIV_EMAIL?" "+PRIV_EMAIL:"")}
 $("pvl").onclick=e=>{e.preventDefault();show("p5")};
 $("pvb").onclick=()=>show("p0");
 /* ---------- dashboard ---------- */
-const SL={neg:"Negotiate",met:"Target met",above:"Above target",pass:"Pass",cancelled:"Cancelled"},ropen={};
+const SL={neg:"Below target",met:"Target met",above:"Above target",pass:"Below break-even",cancelled:"Cancelled"},ropen={};
 const CHV='<svg class="rlc" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 function dashLoads(){const g={};loads.filter(l=>!l.arch).forEach(l=>{const k=wkOf(l.date);(g[k]=g[k]||[]).push(l)});const ks=Object.keys(g).sort().reverse();return ks.length?g[ks[0]]:[]}
 function rlHTML(l){
@@ -1962,6 +2135,7 @@ function rlHTML(l){
 let _dr="",_dc="";
 function renderDash(){
   const r=calc(),wl=dashLoads(),P=wl.length?weekPL(wl):null,sg=x=>(x>0?"+":"")+$$(x);
+  {let ex=false;try{ex=!localStorage.getItem("tpinpt")&&!loads.length}catch(e){}const x=$("dsEx");if(x)x.classList.toggle("hide",!ex)}
   setT($("dsNet"),sg(r.net));$("dcS").dataset.n=r.net<0?"-":"+";
   setT($("dsRpm"),$$(r.arpm,2));setT($("dsMg"),pc(r.margin));$("dsLd").textContent=wl.filter(l=>!l.cancelled).length;
   setT($("diG"),$$(r.gross));$("diL").textContent=r.L.toLocaleString();$("diD").textContent=r.Dh.toLocaleString();$("diT").textContent=r.M.toLocaleString();
@@ -1970,7 +2144,7 @@ function renderDash(){
   if($("twf2"))$("twf2").textContent=$$(r.fixW.reduce((t,i)=>t+i[1],0),2);
   $("dlN").textContent=wl.filter(l=>!l.cancelled).length;$("dlG").textContent=$$(P?P.rev:0);{const nc=P?P.nc:0;$("dlCx").classList.toggle("hide",!nc);$("dlCn").textContent=P?P.n:0;$("dlXn").textContent=nc}
   const rec=loads.slice().sort((a,b)=>a.date===b.date?b.id-a.id:(a.date<b.date?1:-1)).slice(0,5);
-  const c3=rec.length?rec.slice(0,3).map(l=>{const s=lStat(l);return '<div class="rr"><i class="sd s-'+s+'"></i><span class="nm u">'+esc(l.name)+'</span><b>'+$$(l.cancelled?cxv(l).net:l.gross)+'</b></div>'}).join(""):'<div class="rr em">No loads yet</div>';
+  const wr=wl.slice().sort((a,b)=>a.date===b.date?b.id-a.id:(a.date<b.date?1:-1));const c3=wr.length?wr.slice(0,3).map(l=>{const s=lStat(l);return '<div class="rr"><i class="sd s-'+s+'"></i><span class="nm u">'+esc(l.name)+'</span><b>'+$$(l.cancelled?cxv(l).net:l.gross)+'</b></div>'}).join(""):'<div class="rr em">No loads yet</div>';
   if(c3!==_dc){_dc=c3;$("dlR").innerHTML=c3}
   const rh=rec.length?rec.map(rlHTML).join(""):'<p class="note" style="margin:0">No loads yet</p>';
   if(rh!==_dr){_dr=rh;$("dRecent").innerHTML=rh}
@@ -2042,7 +2216,7 @@ function mkHTML(){
     const df=mine?mine-v:null;
     return '<div class="row"><span>'+lb+'<small class="mkm">'+meta+'</small></span><b>'+$$(v,2)+'<small class="mkd" style="color:'+(df==null?'':df<0?'var(--orange)':'var(--green)')+'">'+(df==null?'':(df>0?'+':'')+$$(df,2))+'</small></b></div>';
   }).join("");
-  return '<h3 style="margin:0 0 6px">Market rate per mile</h3><p class="note" style="margin:0 0 8px">Spot rate, national average. Found automatically in published freight reports, so it can be a few days old and may include fuel surcharge.</p>'+rows+
+  return '<h2 style="margin:0 0 6px">Market rate per mile</h2><p class="note" style="margin:0 0 8px">Spot rate, national average. Found automatically in published freight reports, so it can be a few days old and may include fuel surcharge.</p>'+rows+
   (mine?'<div class="row" style="margin-top:6px"><span>Your current load (loaded RPM)</span><b>'+$$(mine,2)+'</b></div>':'')+
   '<details class="mkx"'+(mkOpen?' open':'')+'><summary>Enter market rates yourself</summary><div class="two" style="margin-top:8px">'+MK_EQ.map(([k,lb])=>'<div class="cxf"><span>'+lb+'</span><div class="in" style="width:auto"><span class="u">$</span><input type="number" inputmode="decimal" min="0" step="0.01" data-mk="'+k+'" value="'+(parseFloat(mkU[k])>0?mkU[k]:"")+'" style="text-align:left"></div></div>').join("")+'</div></details>';
 }
@@ -2050,6 +2224,10 @@ function mkHTML(){
 
 
 window.addEventListener("beforeunload",e=>{try{if(typeof isDirty==="function"&&isDirty()){e.preventDefault();e.returnValue=""}}catch(x){}});
+function moreClose(){const m=$("more");if(!m||m.classList.contains("hide"))return;m.classList.add("hide");$("tbMore").setAttribute("aria-expanded","false")}
+$("tbMore").onclick=()=>{const m=$("more"),o=m.classList.contains("hide");m.classList.toggle("hide",!o);$("tbMore").setAttribute("aria-expanded",o);if(o){const f=m.querySelector("button");if(f)f.focus()}};
+$("moreBd").onclick=moreClose;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")moreClose()});
 /* ---------- driver tab ---------- */
 function drvWeeks(){
   const m=new Map();
@@ -2064,16 +2242,16 @@ function renderDriver(){
   const m=drvWeeks(),cur=wkOf(iso(new Date())),pd=new Date(cur+"T12:00:00");pd.setDate(pd.getDate()-7);const prv=iso(pd);
   const z={drv:0,M:0,n:0,net:0,loads:[]},w=m.get(cur)||Object.assign({k:cur},z),p=m.get(prv)||Object.assign({k:prv},z);
   const df=w.drv-p.drv,ppm=w.M>0?w.drv/w.M:0,tk=w.drv+w.net;
-  let h='<div class="card drh"><h3>Driver earnings</h3><small class="note"><span>This week</span> · <span class="u">'+fd(cur)+' – '+fdy(endOf(cur))+'</span></small>'+
+  let h='<div class="card drh"><h2>Driver earnings</h2><small class="note"><span>This week</span> · <span class="u">'+fd(cur)+' – '+fdy(endOf(cur))+'</span></small>'+
   '<div class="brbig" style="margin-top:8px"><b class="u">'+$$(w.drv)+'</b>'+(p.drv||w.drv?'<span class="u" style="color:'+(df>=0?"var(--green)":"var(--orange)")+'">'+(df>=0?"▲ ":"▼ ")+sg$(df,0)+'</span>':'')+'</div>'+
   '<p class="note" style="margin:0"><span>Last week</span>: <span class="u">'+$$(p.drv)+'</span></p>'+
   '<div class="stats">'+stt("Miles driven",'<span class="u">'+w.M.toLocaleString()+'</span>')+stt("Loads",w.n)+stt("Pay per mile",$$(ppm,2))+'</div></div>';
   const ks=[...m.keys()].sort().slice(-8);
-  if(ks.length){h+='<div class="card"><h3>Last 8 weeks</h3>'+brCols(ks.map(k=>{const v=m.get(k).drv;return{l:(new Date(k+"T12:00:00").getMonth()+1)+"/"+new Date(k+"T12:00:00").getDate(),v,t:"$"+(Math.round(v/100)/10)+"k",c:k===cur?"var(--teal)":"var(--blue)"}}))+
+  if(ks.length){h+='<div class="card"><h2>Last 8 weeks</h2>'+brCols(ks.map(k=>{const v=m.get(k).drv;return{l:(new Date(k+"T12:00:00").getMonth()+1)+"/"+new Date(k+"T12:00:00").getDate(),v,t:"$"+(Math.round(v/100)/10)+"k",c:k===cur?"var(--teal)":"var(--blue)"}}))+
     '<div class="sec">By week</div>'+ks.slice().reverse().map(k=>{const x=m.get(k);return '<div class="row"><span><span class="u">'+fd(k)+' – '+fd(endOf(k))+'</span><small class="mkm u" dir="ltr" style="text-align:start">'+x.M.toLocaleString()+' mi · 🚚 '+x.n+'</small></span><b>'+$$(x.drv)+'</b></div>'}).join("")+'</div>'}
   const L=w.loads.slice().sort((a,b)=>a.date<b.date?-1:1);
-  h+='<div class="card"><h3>This week\'s loads</h3>'+(L.length?L.map(l=>{const v=ldDrv(l);return '<div class="row"><span><span class="u">'+fd(l.date)+' · '+esc(l.name)+'</span><small class="mkm u" dir="ltr" style="text-align:start">'+(l.M||0).toLocaleString()+' mi</small>'+(l.cancelled?'<small class="mkm">Cancelled</small>':'')+'</span><b>'+(v==null?"—":$$(v))+'</b></div>'}).join(""):'<p class="note" style="margin:0">No loads saved this week yet.</p>')+'</div>';
-  h+='<div class="card"><h3>If you drive your own truck</h3><div class="two">'+mt("Driver pay",$$(w.drv))+mt("Net profit",$$(w.net),w.net<0?"var(--orange)":"var(--green)")+'</div><div class="m wd" style="margin-top:10px"><small>Take-home this week</small><b style="color:'+(tk<0?"var(--orange)":"var(--green)")+'">'+$$(tk)+'</b><p>Driver pay + net profit.</p></div></div>';
+  h+='<div class="card"><h2>This week\'s loads</h2>'+(L.length?L.map(l=>{const v=ldDrv(l);return '<div class="row"><span><span class="u">'+fd(l.date)+' · '+esc(l.name)+'</span><small class="mkm u" dir="ltr" style="text-align:start">'+(l.M||0).toLocaleString()+' mi</small>'+(l.cancelled?'<small class="mkm">Cancelled</small>':'')+'</span><b>'+(v==null?"—":$$(v))+'</b></div>'}).join(""):'<p class="note" style="margin:0">No loads saved this week yet.</p>')+'</div>';
+  h+='<div class="card"><h2>If you drive your own truck</h2><div class="two">'+mt("Driver pay",$$(w.drv))+mt("Net profit",$$(w.net),w.net<0?"var(--orange)":"var(--green)")+'</div><div class="m wd" style="margin-top:10px"><small>Take-home this week</small><b style="color:'+(tk<0?"var(--orange)":"var(--green)")+'">'+$$(tk)+'</b><p>Driver pay + net profit.</p></div></div>';
   h+='<p class="note"><span>Driver pay per mile now in Inputs</span>: <span class="u">$'+(n("driver")||0).toFixed(2)+'</span>. <span>Earnings come from the driver pay saved with each load. Cancelled loads are not counted.</span></p>';
   E.innerHTML=h;
 }
@@ -2088,42 +2266,42 @@ s_spot:"{eq} spot averaged {r}/mi (linehaul, no fuel), {c} vs last week.",s_dsl:
 i_dd:"Diesel fell {c}¢ a gallon. At {mi} miles a week and {mpg} MPG, that saves you about {x} a week.",i_du:"Diesel rose {c}¢ a gallon. At {mi} miles a week and {mpg} MPG, that costs you about {x} more a week.",
 i_ru:"{eq} spot rates rose {c}¢ a mile. On about {mi} loaded miles a week, that is about {x} more a week, before fees.",i_rd:"{eq} spot rates fell {c}¢ a mile. On about {mi} loaded miles a week, that is about {x} less a week, before fees.",i_rf:"{eq} spot rates did not change this week.",
 i_ga:"At the market average plus your own fuel cost, {eq} pays about {m}/mi: {g} above your break-even of {be}/mi.",i_gb:"At the market average plus your own fuel cost, {eq} pays about {m}/mi: {g} below your break-even of {be}/mi.",i_nl:"Enter a load in Inputs to compare the market with your break-even.",
-w_tr:"Your last week: net {x}, {d} vs the week before.",w_one:"Your last week: net {x}.",w_no:"Save loads to see your weekly profit here.",
+w_tr:"Week of {w}: net {x}, {d} vs the week before.",w_one:"Week of {w}: net {x}.",w_no:"Save loads to see your weekly profit here.",
 t_b:"At the market average, {eq} spot loads do not cover your costs. Ask for at least {be}/mi plus fuel, or look for better lanes and contract freight.",t_a:"The market average covers your break-even of {be}/mi. Don't accept less than that, and always count deadhead to the next load.",t_f:"Compare offers using the full rate with fuel surcharge, and check the price at the pump after discounts."},
 es:{d_tk:"Si manejas tu propio camión, lo que te llevaste la semana pasada (pago de conductor + ganancia neta) fue de unos {x}.",h_ud:"Tarifas arriba, diésel abajo: una mejor semana para los transportistas.",h_uu:"Subieron las tarifas y el diésel. Verifica que las tarifas más altas cubran tu combustible.",h_dd:"Bajaron las tarifas y el diésel. El combustible más barato suaviza las tarifas más bajas.",h_du:"Tarifas abajo, diésel arriba: una semana difícil. Protege tu margen.",h_x:"Así está el mercado esta semana.",
 s_spot:"El spot de {eq} promedió {r}/mi (linehaul, sin combustible), {c} vs la semana pasada.",s_dsl:"El diésel en EE. UU. promedió {d}/gal, {c} vs la semana pasada.",
 i_dd:"El diésel bajó {c}¢ por galón. Con {mi} millas por semana y {mpg} MPG, ahorras unos {x} por semana.",i_du:"El diésel subió {c}¢ por galón. Con {mi} millas por semana y {mpg} MPG, te cuesta unos {x} más por semana.",
 i_ru:"Las tarifas spot de {eq} subieron {c}¢ por milla. Con unas {mi} millas cargadas por semana, son unos {x} más por semana, antes de comisiones.",i_rd:"Las tarifas spot de {eq} bajaron {c}¢ por milla. Con unas {mi} millas cargadas por semana, son unos {x} menos por semana, antes de comisiones.",i_rf:"Las tarifas spot de {eq} no cambiaron esta semana.",
 i_ga:"Con el promedio del mercado más tu propio costo de combustible, {eq} paga unos {m}/mi: {g} por encima de tu punto de equilibrio de {be}/mi.",i_gb:"Con el promedio del mercado más tu propio costo de combustible, {eq} paga unos {m}/mi: {g} por debajo de tu punto de equilibrio de {be}/mi.",i_nl:"Ingresa una carga en Datos para comparar el mercado con tu punto de equilibrio.",
-w_tr:"Tu última semana: neto {x}, {d} vs la semana anterior.",w_one:"Tu última semana: neto {x}.",w_no:"Guarda cargas para ver aquí tu ganancia semanal.",
+w_tr:"Semana del {w}: neto {x}, {d} vs la semana anterior.",w_one:"Semana del {w}: neto {x}.",w_no:"Guarda cargas para ver aquí tu ganancia semanal.",
 t_b:"Al promedio del mercado, las cargas spot de {eq} no cubren tus costos. Pide al menos {be}/mi más combustible, o busca mejores rutas y carga por contrato.",t_a:"El promedio del mercado cubre tu punto de equilibrio de {be}/mi. No aceptes menos y cuenta siempre las millas vacías hasta la siguiente carga.",t_f:"Compara ofertas con la tarifa completa con recargo de combustible y revisa el precio en la bomba después de descuentos."},
 fa:{d_tk:"اگر خودت راننده‌ی کامیون خودت باشی، درآمد واقعی هفته‌ی گذشته‌ات (دستمزد راننده + سود خالص) حدود {x} بود.",h_ud:"نرخ‌ها بالا، دیزل پایین: هفته‌ی بهتری برای حمل‌کننده‌ها.",h_uu:"هم نرخ‌ها و هم دیزل بالا رفتند. مطمئن شو نرخ بالاتر هزینه‌ی سوختت را پوشش می‌دهد.",h_dd:"هم نرخ‌ها و هم دیزل پایین آمدند. سوخت ارزان‌تر افت نرخ را کمی جبران می‌کند.",h_du:"نرخ‌ها پایین، دیزل بالا: هفته‌ی سختی است. مراقب حاشیه‌ی سودت باش.",h_x:"خلاصه‌ی بازار این هفته.",
 s_spot:"میانگین نرخ اسپات {eq} {r} در مایل بود (linehaul، بدون سوخت)؛ {c} نسبت به هفته‌ی قبل.",s_dsl:"میانگین دیزل آمریکا {d} در گالن بود؛ {c} نسبت به هفته‌ی قبل.",
 i_dd:"دیزل {c} سنت در هر گالن ارزان شد. با {mi} مایل در هفته و مصرف {mpg} MPG، حدود {x} در هفته صرفه‌جویی می‌کنی.",i_du:"دیزل {c} سنت در هر گالن گران شد. با {mi} مایل در هفته و مصرف {mpg} MPG، حدود {x} در هفته بیشتر خرج می‌کنی.",
 i_ru:"نرخ اسپات {eq} {c} سنت در مایل بالا رفت. با حدود {mi} مایل بار در هفته، یعنی حدود {x} بیشتر در هفته، قبل از کارمزدها.",i_rd:"نرخ اسپات {eq} {c} سنت در مایل پایین آمد. با حدود {mi} مایل بار در هفته، یعنی حدود {x} کمتر در هفته، قبل از کارمزدها.",i_rf:"نرخ اسپات {eq} این هفته تغییری نکرد.",
 i_ga:"با میانگین بازار به‌اضافه‌ی هزینه‌ی سوخت خودت، {eq} حدود {m} در مایل می‌دهد؛ {g} بالاتر از نقطه‌ی سربه‌سر تو ({be} در مایل).",i_gb:"با میانگین بازار به‌اضافه‌ی هزینه‌ی سوخت خودت، {eq} حدود {m} در مایل می‌دهد؛ {g} پایین‌تر از نقطه‌ی سربه‌سر تو ({be} در مایل).",i_nl:"یک بار در Inputs وارد کن تا بازار با نقطه‌ی سربه‌سرت مقایسه شود.",
-w_tr:"هفته‌ی گذشته‌ی تو: سود خالص {x}؛ {d} نسبت به هفته‌ی قبلش.",w_one:"هفته‌ی گذشته‌ی تو: سود خالص {x}.",w_no:"بارها را ذخیره کن تا سود هفتگی‌ات اینجا دیده شود.",
+w_tr:"هفته‌ی {w}: سود خالص {x}؛ {d} نسبت به هفته‌ی قبلش.",w_one:"هفته‌ی {w}: سود خالص {x}.",w_no:"بارها را ذخیره کن تا سود هفتگی‌ات اینجا دیده شود.",
 t_b:"با میانگین بازار، بارهای اسپات {eq} هزینه‌هایت را پوشش نمی‌دهند. حداقل {be} در مایل به‌اضافه‌ی سوخت بخواه، یا دنبال مسیرهای بهتر و بار قراردادی باش.",t_a:"میانگین بازار نقطه‌ی سربه‌سر تو ({be} در مایل) را پوشش می‌دهد. کمتر از این قبول نکن و همیشه مایل خالی تا بار بعدی را حساب کن.",t_f:"پیشنهادها را با نرخ کامل همراه fuel surcharge مقایسه کن و قیمت پمپ را بعد از تخفیف ببین."},
 tr:{d_tk:"Kendi kamyonunuzu kendiniz sürüyorsanız, geçen hafta elinize geçen (sürücü ücreti + net kâr) yaklaşık {x} oldu.",h_ud:"Ücretler yukarı, dizel aşağı: taşıyıcılar için daha iyi bir hafta.",h_uu:"Ücretler de dizel de yükseldi. Yüksek ücretlerin yakıtınızı karşıladığından emin olun.",h_dd:"Ücretler de dizel de düştü. Ucuz yakıt düşük ücretleri biraz dengeliyor.",h_du:"Ücretler aşağı, dizel yukarı: zor bir hafta. Marjınızı koruyun.",h_x:"Bu haftanın piyasası bir bakışta.",
 s_spot:"{eq} spot ortalaması {r}/mil (linehaul, yakıtsız), geçen haftaya göre {c}.",s_dsl:"ABD dizel ortalaması {d}/galon, geçen haftaya göre {c}.",
 i_dd:"Dizel galon başına {c}¢ düştü. Haftada {mi} mil ve {mpg} MPG ile haftada yaklaşık {x} tasarruf edersiniz.",i_du:"Dizel galon başına {c}¢ arttı. Haftada {mi} mil ve {mpg} MPG ile haftada yaklaşık {x} fazla harcarsınız.",
 i_ru:"{eq} spot ücretleri mil başına {c}¢ arttı. Haftada yaklaşık {mi} yüklü mil ile kesintilerden önce haftada yaklaşık {x} fazla.",i_rd:"{eq} spot ücretleri mil başına {c}¢ düştü. Haftada yaklaşık {mi} yüklü mil ile kesintilerden önce haftada yaklaşık {x} az.",i_rf:"{eq} spot ücretleri bu hafta değişmedi.",
 i_ga:"Piyasa ortalaması artı kendi yakıt maliyetinizle {eq} yaklaşık {m}/mil öder: başa baş noktanız olan {be}/milin {g} üstünde.",i_gb:"Piyasa ortalaması artı kendi yakıt maliyetinizle {eq} yaklaşık {m}/mil öder: başa baş noktanız olan {be}/milin {g} altında.",i_nl:"Piyasayı başa baş noktanızla karşılaştırmak için Girdiler'e bir yük girin.",
-w_tr:"Geçen haftanız: net {x}, önceki haftaya göre {d}.",w_one:"Geçen haftanız: net {x}.",w_no:"Haftalık kârınızı burada görmek için yük kaydedin.",
+w_tr:"{w} haftası: net {x}, önceki haftaya göre {d}.",w_one:"{w} haftası: net {x}.",w_no:"Haftalık kârınızı burada görmek için yük kaydedin.",
 t_b:"Piyasa ortalamasında {eq} spot yükleri maliyetlerinizi karşılamıyor. En az {be}/mil artı yakıt isteyin ya da daha iyi güzergâh ve sözleşmeli yük arayın.",t_a:"Piyasa ortalaması {be}/mil olan başa baş noktanızı karşılıyor. Daha azını kabul etmeyin ve bir sonraki yüke boş mili hep hesaba katın.",t_f:"Teklifleri yakıt ek ücreti dahil tam ücretle karşılaştırın ve indirim sonrası pompa fiyatına bakın."},
 ru:{d_tk:"Если вы сами водите свой трак, ваш доход на руки за прошлую неделю (оплата водителя + чистая прибыль) — около {x}.",h_ud:"Ставки выросли, дизель подешевел: неделя лучше для перевозчиков.",h_uu:"Выросли и ставки, и дизель. Проверьте, покрывают ли новые ставки топливо.",h_dd:"Упали и ставки, и дизель. Дешёвое топливо смягчает падение ставок.",h_du:"Ставки вниз, дизель вверх: тяжёлая неделя. Берегите маржу.",h_x:"Рынок этой недели вкратце.",
 s_spot:"Спот {eq} в среднем {r}/миля (linehaul, без топлива), {c} к прошлой неделе.",s_dsl:"Дизель в США в среднем {d}/галлон, {c} к прошлой неделе.",
 i_dd:"Дизель подешевел на {c}¢ за галлон. При {mi} милях в неделю и {mpg} MPG вы экономите около {x} в неделю.",i_du:"Дизель подорожал на {c}¢ за галлон. При {mi} милях в неделю и {mpg} MPG это около {x} лишних расходов в неделю.",
 i_ru:"Спотовые ставки {eq} выросли на {c}¢ за милю. При ~{mi} гружёных милях в неделю это около {x} больше в неделю до комиссий.",i_rd:"Спотовые ставки {eq} упали на {c}¢ за милю. При ~{mi} гружёных милях в неделю это около {x} меньше в неделю до комиссий.",i_rf:"Спотовые ставки {eq} на этой неделе не изменились.",
 i_ga:"Средняя рыночная ставка плюс ваш расход на топливо: {eq} платит около {m}/миля — на {g} выше вашей безубыточности {be}/миля.",i_gb:"Средняя рыночная ставка плюс ваш расход на топливо: {eq} платит около {m}/миля — на {g} ниже вашей безубыточности {be}/миля.",i_nl:"Введите груз во вкладке «Данные», чтобы сравнить рынок с вашей безубыточностью.",
-w_tr:"Ваша прошлая неделя: чистыми {x}, {d} к неделе до неё.",w_one:"Ваша прошлая неделя: чистыми {x}.",w_no:"Сохраняйте грузы, чтобы видеть здесь недельную прибыль.",
+w_tr:"Неделя с {w}: чистыми {x}, {d} к неделе до неё.",w_one:"Неделя с {w}: чистыми {x}.",w_no:"Сохраняйте грузы, чтобы видеть здесь недельную прибыль.",
 t_b:"По средней рыночной ставке спотовые грузы {eq} не покрывают ваши расходы. Просите минимум {be}/миля плюс топливо или ищите лучшие направления и контрактные грузы.",t_a:"Средняя ставка рынка покрывает вашу безубыточность {be}/миля. Не соглашайтесь на меньшее и всегда считайте холостой пробег до следующего груза.",t_f:"Сравнивайте предложения по полной ставке с топливной надбавкой и проверяйте цену на колонке после скидок."},
 uz:{d_tk:"Agar o‘z mashinangizni o‘zingiz haydasangiz, o‘tgan haftadagi qo‘lingizga tushgan pul (haydovchi haqi + sof foyda) taxminan {x} bo‘ldi.",h_ud:"Narxlar oshdi, dizel arzonladi: tashuvchilar uchun yaxshiroq hafta.",h_uu:"Narxlar ham, dizel ham oshdi. Yuqori narxlar yoqilg‘ini qoplashini tekshiring.",h_dd:"Narxlar ham, dizel ham tushdi. Arzon yoqilg‘i past narxlarni yumshatadi.",h_du:"Narxlar pasaydi, dizel qimmatladi: og‘ir hafta. Marjangizni himoya qiling.",h_x:"Bu haftaning bozori qisqacha.",
 s_spot:"{eq} spot o‘rtacha {r}/mil (linehaul, yoqilg‘isiz), o‘tgan haftaga nisbatan {c}.",s_dsl:"AQSh dizeli o‘rtacha {d}/gallon, o‘tgan haftaga nisbatan {c}.",
 i_dd:"Dizel gallon uchun {c}¢ arzonladi. Haftasiga {mi} mil va {mpg} MPG bilan haftasiga taxminan {x} tejaysiz.",i_du:"Dizel gallon uchun {c}¢ qimmatladi. Haftasiga {mi} mil va {mpg} MPG bilan haftasiga taxminan {x} ko‘proq sarflaysiz.",
 i_ru:"{eq} spot narxlari mil uchun {c}¢ oshdi. Haftasiga taxminan {mi} yukli mil bilan bu to‘lovlardan oldin haftasiga taxminan {x} ko‘proq.",i_rd:"{eq} spot narxlari mil uchun {c}¢ tushdi. Haftasiga taxminan {mi} yukli mil bilan bu to‘lovlardan oldin haftasiga taxminan {x} kamroq.",i_rf:"{eq} spot narxlari bu hafta o‘zgarmadi.",
 i_ga:"Bozor o‘rtachasi va o‘z yoqilg‘i xarajatingiz bilan {eq} taxminan {m}/mil to‘laydi: zararsizlik nuqtangiz {be}/mildan {g} yuqori.",i_gb:"Bozor o‘rtachasi va o‘z yoqilg‘i xarajatingiz bilan {eq} taxminan {m}/mil to‘laydi: zararsizlik nuqtangiz {be}/mildan {g} past.",i_nl:"Bozorni zararsizlik nuqtangiz bilan solishtirish uchun Ma’lumotlar bo‘limiga yuk kiriting.",
-w_tr:"O‘tgan haftangiz: sof {x}, oldingi haftaga nisbatan {d}.",w_one:"O‘tgan haftangiz: sof {x}.",w_no:"Haftalik foydangizni bu yerda ko‘rish uchun yuklarni saqlang.",
+w_tr:"{w} haftasi: sof {x}, oldingi haftaga nisbatan {d}.",w_one:"{w} haftasi: sof {x}.",w_no:"Haftalik foydangizni bu yerda ko‘rish uchun yuklarni saqlang.",
 t_b:"Bozor o‘rtachasida {eq} spot yuklari xarajatlaringizni qoplamaydi. Kamida {be}/mil va yoqilg‘i so‘rang yoki yaxshiroq yo‘nalish va shartnomali yuk qidiring.",t_a:"Bozor o‘rtachasi {be}/mil zararsizlik nuqtangizni qoplaydi. Bundan kamiga rozi bo‘lmang va keyingi yukkacha bo‘sh milni doim hisoblang.",t_f:"Takliflarni yoqilg‘i qo‘shimchasi bilan to‘liq narxda solishtiring va chegirmadan keyingi nasos narxini tekshiring."}};
 const bt=(k,o)=>{let t=esc(((BRT[lang]||BRT.en)[k])||BRT.en[k]||"");for(const x in o)t=t.split("{"+x+"}").join('<bdi dir="ltr">'+esc(String(o[x]))+"</bdi>");return t};
 const sg$=(x,d)=>(x>0?"+":x<0?"−":"")+"$"+Math.abs(x).toFixed(d==null?2:d);
@@ -2169,8 +2347,11 @@ function brBars(rows){
   return '<div class="brb">'+rows.map(r=>'<div class="brr'+(r.hl?' hl':'')+'"><span>'+r.l+'</span><div class="brt"><i style="width:'+(Math.abs(r.v)/mx*100).toFixed(1)+'%;background:'+(r.c||"var(--teal)")+'"></i></div><b class="u">'+r.t+'</b></div>').join("")+'</div>';
 }
 function brCols(rows){
-  const mx=Math.max(...rows.map(r=>Math.abs(r.v)),0.0001);
-  return '<div class="brc">'+rows.map(r=>'<div class="brcc"><b class="u" style="color:'+r.c+'">'+r.t+'</b><div class="brct"><i style="height:'+Math.max(3,Math.abs(r.v)/mx*100).toFixed(1)+'%;background:'+r.c+'"></i></div><small class="u">'+r.l+'</small></div>').join("")+'</div>';
+  const hasNeg=rows.some(r=>r.v<0);
+  if(!hasNeg){const mx=Math.max(...rows.map(r=>Math.abs(r.v)),0.0001);
+    return '<div class="brc">'+rows.map(r=>'<div class="brcc"><b class="u" style="color:'+r.c+'">'+r.t+'</b><div class="brct"><i style="height:'+Math.max(3,Math.abs(r.v)/mx*100).toFixed(1)+'%;background:'+r.c+'"></i></div><small class="u">'+r.l+'</small></div>').join("")+'</div>'}
+  const P=Math.max(...rows.map(r=>r.v),0),N=Math.max(...rows.map(r=>-r.v),0),T=P+N||1,ph=P/T*100;
+  return '<div class="brc brz">'+rows.map(r=>'<div class="brcc"><b class="u" style="color:'+r.c+'">'+r.t+'</b><div class="brzc"><div class="brzp" style="height:'+ph.toFixed(1)+'%">'+(r.v>0?'<i style="height:'+Math.max(3,r.v/(P||1)*100).toFixed(1)+'%;background:'+r.c+'"></i>':'')+'</div><div class="brzn" style="height:'+(100-ph).toFixed(1)+'%">'+(r.v<0?'<i style="height:'+Math.max(3,-r.v/(N||1)*100).toFixed(1)+'%;background:'+r.c+'"></i>':'')+'</div></div><small class="u">'+r.l+'</small></div>').join("")+'</div>';
 }
 function brWeeks(){
   const m=new Map();
@@ -2194,14 +2375,14 @@ function renderBrief(){
   const S=brSpot(brEq),D=brDiesel(),r=calc(),eqn=BR_EQ[brEq],mpg=n("mpg")||6.5,wmi=n("wmi")||0;
   const wk=wkOf(iso(new Date()));
   const nt=s=>'<p class="brs" data-no-translate="true">'+s+'</p>';
-  let h='<div class="card brh"><div class="verdict"><div><h3 style="margin:0">Weekly market report</h3><small class="note"><span>Week of</span> <span class="u">'+fdy(wk)+'</span></small></div><span class="brbadge">'+(S&&S.chg!=null&&D&&D.c!=null?(S.chg>=0?"▲":"▼")+" "+(D.c<=0?"⛽▼":"⛽▲"):"📊")+'</span></div>';
+  let h='<div class="card brh"><div class="verdict"><div><h2 style="margin:0">Weekly market report</h2><small class="note"><span>Week of</span> <span class="u">'+fdy(wk)+'</span></small></div><span class="brbadge">'+(S&&S.chg!=null&&D&&D.c!=null?(S.chg>=0?"▲":"▼")+" "+(D.c<=0?"⛽▼":"⛽▲"):"📊")+'</span></div>';
   let hk="h_x";if(S&&S.chg!=null&&D&&D.c!=null)hk=S.chg>=0?(D.c<=0?"h_ud":"h_uu"):(D.c<=0?"h_dd":"h_du");
   h+='<p class="brhl" data-no-translate="true">'+(bt(hk))+'</p>';
   if(S)h+=nt(bt("s_spot",{eq:eqn,r:"$"+S.rpm.toFixed(2),c:S.chg==null?"—":sg$(S.chg)}));
   if(D)h+=nt(bt("s_dsl",{d:"$"+D.p.toFixed(3),c:D.c==null?"—":sg$(D.c,3)}));
   h+='<div class="breq" role="group">'+Object.keys(BR_EQ).map(k=>'<button type="button" class="nwb'+(k===brEq?" on":"")+'" aria-pressed="'+(k===brEq)+'" data-eq="'+k+'">'+BR_EQ[k]+'</button>').join("")+'</div></div>';
   // spot card
-  h+='<div class="card"><h3>Spot rates</h3>';
+  h+='<div class="card"><h2>Spot rates</h2>';
   const ks=Object.keys(BR_EQ).map(k=>[k,brSpot(k)]);
   if(ks.some(x=>x[1])){
     h+='<div class="brk">'+ks.map(([k,s])=>'<button type="button" class="brkt'+(k===brEq?" on":"")+'" aria-pressed="'+(k===brEq)+'" data-eq="'+k+'"><small>'+BR_EQ[k]+'</small><b class="u">'+(s?"$"+s.rpm.toFixed(2):"—")+'</b><i class="u" style="color:'+(!s||s.chg==null?"var(--mu)":s.chg>=0?"var(--green)":"var(--orange)")+'">'+(s&&s.chg!=null?(s.chg>=0?"▲ ":"▼ ")+sg$(s.chg):"")+'</i></button>').join("")+'</div>';
@@ -2213,7 +2394,7 @@ function renderBrief(){
   }else h+='<p class="note" style="margin:0">No spot rate data yet. Tap Refresh, or check back after DAT\'s weekly report.</p>';
   h+='</div>';
   // diesel card
-  h+='<div class="card"><h3>Diesel</h3>';
+  h+='<div class="card"><h2>Diesel</h2>';
   if(D){
     h+='<div class="brbig"><b class="u">$'+D.p.toFixed(3)+'</b><span class="u" style="color:'+(D.c==null?"var(--mu)":D.c<=0?"var(--green)":"var(--orange)")+'">'+(D.c==null?"":(D.c<=0?"▼ ":"▲ ")+sg$(D.c,3))+'</span></div><p class="note" style="margin:0 0 6px"><span>U.S. average, per gallon, from EIA.</span> <span class="u">'+(D.date?fdy(D.date):"")+'</span></p>';
     const dp=Object.keys(brH.d).sort().slice(-12).map(d=>[d,brH.d[d]]);
@@ -2226,7 +2407,7 @@ function renderBrief(){
   }else h+='<p class="note" style="margin:0">No diesel data yet.</p>';
   h+='</div>';
   // impact card
-  h+='<div class="card"><h3>What it means for you</h3>';
+  h+='<div class="card"><h2>What it means for you</h2>';
   const imp=[];
   if(D&&D.c!=null&&Math.abs(D.c)>=0.001&&wmi>0)imp.push(bt(D.c<0?"i_dd":"i_du",{c:c2(D.c),mi:Math.round(wmi).toLocaleString("en-US"),mpg:mpg,x:"$"+Math.round(Math.abs(D.c)/mpg*wmi).toLocaleString("en-US")}));
   const sh=r.M>0?r.L/r.M:0.9,lmi=Math.round(wmi*sh);
@@ -2243,19 +2424,19 @@ function renderBrief(){
   h+='<p class="note">Based on the load in Inputs and your settings (MPG, miles per week). Estimates only.</p></div>';
   // your weeks
   const W=brWeeks();
-  h+='<div class="card"><h3>Your weekly profit</h3>';
+  h+='<div class="card"><h2>Your weekly profit</h2>';
   if(W.length){const lw=W[W.length-1],pw=W.length>1?W[W.length-2]:null;
-    h+='<p class="bri" data-no-translate="true">'+(pw?bt("w_tr",{x:sg$(lw[1],0),d:sg$(lw[1]-pw[1],0)}):bt("w_one",{x:sg$(lw[1],0)}))+'</p>';
+    h+='<p class="bri" data-no-translate="true">'+(pw?bt("w_tr",{w:fd(lw[0]),x:sg$(lw[1],0),d:sg$(lw[1]-pw[1],0)}):bt("w_one",{w:fd(lw[0]),x:sg$(lw[1],0)}))+'</p>';
     h+=brCols(W.map(([k,v])=>({l:(new Date(k+"T12:00:00").getMonth()+1)+"/"+new Date(k+"T12:00:00").getDate(),v,t:(v<0?"−":"")+"$"+Math.round(Math.abs(v)/100)/10+"k",c:v<0?"var(--orange)":"var(--green)"})));
   }else h+='<p class="bri" data-no-translate="true">'+(bt("w_no"))+'</p>';
   h+='</div>';
 
   // regulations
   const regs=((nw&&nw.items)||[]).filter(x=>x.cat==="reg").sort((a,b)=>a.date<b.date?1:-1).slice(0,3);
-  h+='<div class="card"><h3>Regulations</h3>'+(regs.length?regs.map(x=>'<a class="brg" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer"><b class="u">'+esc(x.title)+'</b><small><span class="u">'+(x.date?fdy(x.date):"")+'</span> • <span class="u">'+esc(x.source||"")+'</span></small></a>').join(""):'<p class="note" style="margin:0">No new rules this week.</p>')+'</div>';
+  h+='<div class="card"><h2>Regulations</h2>'+(regs.length?regs.map(x=>'<a class="brg" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer"><b class="u">'+esc(x.title)+'</b><small><span class="u">'+(x.date?fdy(x.date):"")+'</span> • <span class="u">'+esc(x.source||"")+'</span></small></a>').join(""):'<p class="note" style="margin:0">No new rules this week.</p>')+'</div>';
   // tip
   const tips=[];if(be>0&&mk>0)tips.push(bt(mk<be?"t_b":"t_a",{eq:eqn,be:"$"+be.toFixed(2)}));tips.push(bt("t_f"));
-  h+='<div class="card brtip"><h3>Tip for this week</h3>'+tips.map(x=>'<p class="bri" data-no-translate="true">'+x+'</p>').join("")+'</div>';
+  h+='<div class="card brtip"><h2>Tip for this week</h2>'+tips.map(x=>'<p class="bri" data-no-translate="true">'+x+'</p>').join("")+'</div>';
   h+='<p class="note">Sources: DAT (spot rates), EIA (diesel), Federal Register (rules). Your numbers come from your own loads and settings.</p>';
   B.innerHTML=h;
 }
@@ -2327,7 +2508,7 @@ async function dieselLoad(force){
   catch(e){dzFail=true}
   finally{dzBusy=false;dzChip();if(!$("dz").classList.contains("hide"))dzRender()}
 }
-function dzChip(){$("dzv").textContent=dz&&dz.national?dzUsd(dz.national.price):"--"}
+function dzChip(){$("dzv").textContent=dz&&dz.national?dzUsd(dz.national.price):tx("Diesel")}
 function dzColor(p,lo,hi){const t=hi>lo?(p-lo)/(hi-lo):.5;return"hsl("+Math.round(140-135*t)+" 55% 40%)"}
 function dzUse(price,btn){
   const el=$("diesel");el.value=String(Math.round(price*1000)/1000);
