@@ -334,6 +334,18 @@ body.revpad #p2{padding-bottom:76px}
 
 .snav{display:flex!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 8px}.snav::-webkit-scrollbar{display:none}.snav .pill{flex:0 0 auto;padding:0 13px;font-size:12px;overflow:visible}.snav .pill[data-go=p0]{width:42px;padding:0}.snav.hide{display:none!important}
 .drh .brbig b{font-size:36px}
+
+/* ---------- interface guidelines pass ---------- */
+button,a,input,select,summary,label,textarea{touch-action:manipulation}
+button,summary{-webkit-tap-highlight-color:transparent}
+h1,h3,h4,.brhl,.ctat b{text-wrap:balance}
+.note,.bri,.brs,.nws{text-wrap:pretty}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,[role=button]:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.in:focus-within{box-shadow:0 0 0 3px rgba(47,217,196,.22)}
+.fl2{display:block;font-size:12px;font-weight:600;color:var(--mu);margin:0 0 6px}
+.lh>div{min-width:0}.lh b,.nwc h4,.brg b,.rlt b{overflow-wrap:anywhere}
+.ghost.dl#rst{color:var(--orange);border-color:rgba(255,138,76,.5)}
+@media (hover:hover){.ghost:hover{color:var(--tx);border-color:var(--teal)}.pill:hover,.nwb:hover,.seg button:hover{color:var(--tx)}.save:hover{filter:brightness(1.06)}.brkt:hover{border-color:var(--teal)}}
 .snav.hide{display:none}.snav{display:grid;grid-template-columns:40px repeat(6,minmax(0,1fr));gap:6px;margin-bottom:14px}
 .pill{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mu);font:700 12px Manrope,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background var(--motion-fast) ease,color var(--motion-fast) ease,border-color var(--motion-fast) ease}
 .pill svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -527,7 +539,7 @@ html[data-theme=blue] .ghost.ed{color:#2f5be8}
 <div class="dec" id="dec" data-s="take"><span class="dbadge" id="vt"></span><p class="dsub" id="vp"></p><div class="d3"><div><small>Current offer</small><b id="dO"></b></div><div><small>Minimum</small><b id="dM"></b></div><div><small>Target</small><b id="dT"></b></div></div></div>
 <div class="card"><h3>Negotiation</h3><div id="cta"></div></div>
 <div class="card"><div class="two" id="rt"></div><div class="stats" id="rs"></div></div>
-<div class="card" id="savecard"><h3>Save this load</h3><div class="two"><div class="in" style="width:auto"><input id="lname" type="text" placeholder="Load or broker" style="text-align:left"></div><div class="in" style="width:auto"><input id="ldate" type="date" style="text-align:left"></div></div><button class="save" id="save">Save to Loads</button><button class="save hide" id="savech" data-ebs type="button">Save Changes</button><div class="dupb hide" id="dupb"><p>This looks like a duplicate load.</p><div class="two"><button class="ghost" id="dupc" type="button">Cancel</button><button class="ghost dl" id="dups" type="button">Save Anyway</button></div></div><button class="ghost hide" id="vil" type="button" style="margin-top:8px;width:100%">View in Loads</button><p class="note" id="smsg"></p></div>
+<div class="card" id="savecard"><h3>Save this load</h3><div class="two"><div><label class="fl2" for="lname">Load / broker name</label><div class="in" style="width:auto"><input id="lname" name="lname" type="text" autocomplete="off" maxlength="80" placeholder="e.g. ABC Logistics…" style="text-align:left"></div></div><div><label class="fl2" for="ldate">Date</label><div class="in" style="width:auto"><input id="ldate" name="ldate" type="date" style="text-align:left"></div></div></div><button class="save" id="save">Save to Loads</button><button class="save hide" id="savech" data-ebs type="button">Save Changes</button><div class="dupb hide" id="dupb"><p>This looks like a duplicate load.</p><div class="two"><button class="ghost" id="dupc" type="button">Cancel</button><button class="ghost dl" id="dups" type="button">Save Anyway</button></div></div><button class="ghost hide" id="vil" type="button" style="margin-top:8px;width:100%">View in Loads</button><p class="note" id="smsg" role="status" aria-live="polite"></p></div>
 </section>
 
 <section id="p2" class="hide"><div class="stk" id="stk" data-s="take"><div><small>Net</small><b id="sNet"></b></div><div><small>All-mile</small><b id="sAm"></b></div><span class="sb" id="sDec"></span></div><div id="form"></div><p class="note">Fixed costs are entered per week. Each load is charged its share: total miles (loaded + deadhead) divided by your weekly miles. Driver pay, fuel, maintenance and tires use loaded + deadhead miles. Dispatch % comes out of gross revenue. Estimates only, not financial advice.</p><div class="eba hide" id="eb2" style="margin-top:12px"><button class="save" data-ebs type="button">Save Changes</button><button class="ghost" data-ebc type="button">Cancel Edit</button></div><button class="cta rvc" id="rev" type="button"><span class="ctx"><b>Review & Save Load</b><small>Review profit, rate, and save this load</small></span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -550,12 +562,12 @@ html[data-theme=blue] .ghost.ed{color:#2f5be8}
 <div id="wk"></div>
 </section>
 <section id="p6" class="hide">
-<div class="card"><div class="verdict"><h3 style="margin:0">Trucking news</h3><button class="ghost" id="nwR" type="button" style="min-height:40px">Refresh</button></div><p class="note" id="nwU" style="margin:8px 0 0"></p></div>
-<div class="seg" id="nwSeg" role="tablist"><button type="button" class="on" data-v="rep">Weekly report</button><button type="button" data-v="news">News</button></div>
+<div class="card"><div class="verdict"><h3 style="margin:0">Trucking news</h3><button class="ghost" id="nwR" type="button" style="min-height:40px">Refresh</button></div><p class="note" id="nwU" role="status" aria-live="polite" style="margin:8px 0 0"></p></div>
+<div class="seg" id="nwSeg" role="group"><button type="button" class="on" aria-pressed="true" data-v="rep">Weekly report</button><button type="button" aria-pressed="false" data-v="news">News</button></div>
 <div id="brf"></div>
 <div id="nwV" class="hide">
 <div class="card" id="nwM"></div>
-<div class="nwch" id="nwCh" role="tablist"></div>
+<div class="nwch" id="nwCh" role="group"></div>
 <div id="nwL"></div>
 <p class="note" id="nwF" style="margin:12px 0 0">Headlines are collected from public sources and filtered for drivers. The notes about what this means are automatic and general, so always read the original source.</p>
 </div>
@@ -572,7 +584,7 @@ html[data-theme=blue] .ghost.ed{color:#2f5be8}
 <p class="note dzoff hide" id="dzOff"><span>Offline cached data</span> <span>Last updated</span> <span class="u" id="dzOffD"></span></p>
 <p class="note dzoff hide" id="dzErr">Diesel prices are unavailable right now.</p>
 <button type="button" class="save dzuse" id="dzUseN">Use this price</button>
-<div class="card dzkey hide" id="dzKey"><p class="note" style="margin:0 0 8px">Live diesel prices need a free EIA API key.</p><div class="in" style="width:auto"><input id="dzK" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="EIA API key" style="text-align:left"></div><button type="button" class="ghost" id="dzKs" style="margin-top:8px;width:100%">Save key</button></div>
+<div class="card dzkey hide" id="dzKey"><p class="note" style="margin:0 0 8px">Live diesel prices need a free EIA API key.</p><div class="in" style="width:auto"><input id="dzK" type="text" aria-label="EIA API key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="EIA API key" style="text-align:left"></div><button type="button" class="ghost" id="dzKs" style="margin-top:8px;width:100%">Save key</button></div>
 <h3 class="dzh3">Diesel Prices by State</h3>
 <div class="dzmap" id="dzMapW"><svg id="dzMap" viewBox="0 0 484 352" role="group" aria-label="Diesel prices by state"></svg><div class="dztip" id="dzTip"></div></div>
 <div class="dzleg"><span class="u" id="dzLo"></span><i></i><span class="u" id="dzHi"></span></div>
@@ -603,7 +615,7 @@ const $$=(x,d=0)=>(x<0?"-":"")+"$"+Math.abs(x).toLocaleString("en-US",{minimumFr
 const pc=x=>(x*100).toFixed(1)+"%";
 const fld=([id,l,d,u,t])=>{D[id]=d;const v=store&&store[id]!=null?store[id]:d;return{id,l,h:t?'<div class="in" style="width:auto"><input id="'+id+'" type="datetime-local" value="'+v+'" style="text-align:left"></div>':'<div class="in"><input id="'+id+'" type="number" inputmode="decimal" step="any" value="'+v+'"><span>'+u+'</span></div>'}};
 const fixRow=([id,l,d,pd,lg])=>{const own=store&&store[id]!=null,lv=!own&&lg&&store&&store[lg]!=null?store[lg]:null,v=own?store[id]:lv!=null?lv:d,per=store&&store[id+"_p"]!=null?store[id+"_p"]:(lv!=null?"w":pd);D[id]=d;D[id+"_p"]=pd;
-return '<div class="f fx"><label for="'+id+'">'+l+'</label><div class="fxc"><div class="in"><input id="'+id+'" type="number" inputmode="decimal" step="any" value="'+v+'"><span>$</span></div><select id="'+id+'_p" class="ps"><option value="m"'+(per==="m"?" selected":"")+'>Monthly</option><option value="w"'+(per==="w"?" selected":"")+'>Weekly</option></select></div><p class="eq u" id="'+id+'_e"></p></div>'};
+return '<div class="f fx"><label for="'+id+'" id="lb_'+id+'">'+l+'</label><div class="fxc"><div class="in"><input id="'+id+'" type="number" inputmode="decimal" step="any" value="'+v+'"><span>$</span></div><select id="'+id+'_p" class="ps" aria-labelledby="lb_'+id+'"><option value="m"'+(per==="m"?" selected":"")+'>Monthly</option><option value="w"'+(per==="w"?" selected":"")+'>Weekly</option></select></div><p class="eq u" id="'+id+'_e"></p></div>'};
 $("form").innerHTML=G.map(([t,fs,q])=>{if(q===2)return '<div class="card"><h3>'+t+'</h3>'+fs.map(fixRow).join("")+(t==="Monthly fixed costs"?'<p class="note">Monthly amounts are converted to a weekly equivalent (monthly ÷ 4.345).</p>':'')+'</div>';const a=fs.map(fld);return '<div class="card"><h3>'+t+'</h3>'+(q?'<div class="qg">'+a.map(x=>'<div class="qf"><label for="'+x.id+'">'+x.l+'</label>'+x.h+'</div>').join("")+'</div>':a.map(x=>'<div class="f"><label for="'+x.id+'">'+x.l+'</label>'+x.h+'</div>').join(""))+(t==="Fixed cost allocation"?'<div class="row" style="margin-top:8px"><span>Total weekly fixed cost</span><b id="twf"></b></div>':'')+'</div>'}).join("");
 
 const C=2*Math.PI*42;
@@ -672,7 +684,8 @@ const touchInp=()=>{if(editId)return;try{localStorage.setItem("tpinpt",nowIso())
 document.querySelectorAll("input").forEach(e=>e.addEventListener("input",render));
 document.querySelectorAll("#form input").forEach(e=>e.addEventListener("input",touchInp));
 document.querySelectorAll("#form select").forEach(e=>e.addEventListener("change",()=>{touchInp();render();qpush()}));
-$("rst").onclick=()=>{for(const k in D)$(k).value=D[k];touchInp();render();qpush()};
+$("rst").onclick=()=>{const rb=$("rst");if(!rb.dataset.arm){rb.dataset.arm="1";rb.classList.add("dl");rb.textContent=tx("Tap again to reset all inputs");clearTimeout(rb._t);rb._t=setTimeout(()=>{delete rb.dataset.arm;rb.classList.remove("dl");rb.textContent=tx("Reset")},3500);return}
+  clearTimeout(rb._t);delete rb.dataset.arm;rb.classList.remove("dl");rb.textContent=tx("Reset");for(const k in D)$(k).value=D[k];touchInp();render();qpush()};
 const SECS=["p0","p1","p2","p3","p4","p5","p6","p7"];
 function setBar(id,p){const e=$(id);p=Math.max(0,Math.min(100,p||0));e.dataset.w=p;e.style.width=p+"%"}
 function barsIn(){document.querySelectorAll("#p0 [data-w]").forEach(b=>{b.style.transition="none";b.style.width="0";void b.offsetWidth;b.style.transition="";requestAnimationFrame(()=>{b.style.width=b.dataset.w+"%"})})}
@@ -680,7 +693,7 @@ function dashIn(){document.querySelectorAll("#p0 .mi").forEach((e,i)=>{e.classLi
 function show(id){
   SECS.forEach(p=>{const e=$(p),h=p!==id;e.classList.toggle("hide",h);if(!h){e.classList.remove("sec-in");void e.offsetWidth;if(p!=="p0")e.classList.add("sec-in")}});
   $("snav").classList.toggle("hide",id==="p0"||id==="p5");
-  document.querySelectorAll(".pill").forEach(b=>b.classList.toggle("on",b.dataset.go===id));
+  document.querySelectorAll(".pill").forEach(b=>{const o=b.dataset.go===id;b.classList.toggle("on",o);if(o)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   {const a=document.querySelector(".snav .pill.on");if(a)try{a.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}}
   if(id==="p5")renderPv();if(id==="p4")renderLoads();if(id==="p6"){renderNews();newsLoad()}if(id==="p7")renderDriver();
   if(id==="p0"){renderDash();dashIn()}
@@ -1082,7 +1095,11 @@ $("ex").onclick=()=>{
   $("csv").value=t;$("csv").classList.remove("hide");
   try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="truck-loads-"+iso(new Date())+".csv";document.body.appendChild(a);a.click();a.remove()}catch(e){}
 };
-const RAW=`Last week|Semana pasada|هفته‌ی قبل
+const RAW=`Load / broker name|Nombre de carga / broker|نام بار / بروکر
+Date|Fecha|تاریخ
+e.g. ABC Logistics…|p. ej., ABC Logistics…|مثلاً ABC Logistics…
+Tap again to reset all inputs|Toca otra vez para restablecer todo|برای پاک‌کردن همه‌ی ورودی‌ها دوباره بزن
+Last week|Semana pasada|هفته‌ی قبل
 Miles driven|Millas recorridas|مایل رانده‌شده
 Pay per mile|Pago por milla|دستمزد هر مایل
 Last 8 weeks|Últimas 8 semanas|۸ هفته‌ی اخیر
@@ -1480,7 +1497,11 @@ Target profit margin|Margen de ganancia meta|حاشیهٔ سود هدف
 ~/wk|/sem|/هفته`;
 const TR={es:{},fa:{},tr:{},ru:{},uz:{}},FR=[];
 RAW.split("\n").forEach(r=>{const f=r.split("|");let k=f[0];const fr=k[0]==="~";if(fr)k=k.slice(1);TR.es[k]=f[1];TR.fa[k]=f[2];if(fr)FR.push(k)});
-const RAW2=`Last week|Geçen hafta|Прошлая неделя|O‘tgan hafta
+const RAW2=`Load / broker name|Yük / broker adı|Груз / брокер|Yuk / broker nomi
+Date|Tarih|Дата|Sana
+e.g. ABC Logistics…|örn. ABC Logistics…|напр., ABC Logistics…|masalan, ABC Logistics…
+Tap again to reset all inputs|Tüm girdileri sıfırlamak için tekrar dokunun|Нажмите ещё раз, чтобы сбросить всё|Hammasini tiklash uchun yana bosing
+Last week|Geçen hafta|Прошлая неделя|O‘tgan hafta
 Miles driven|Sürülen mil|Пройдено миль|Yurilgan mil
 Pay per mile|Mil başına ücret|Оплата за милю|Mil uchun haq
 Last 8 weeks|Son 8 hafta|Последние 8 недель|So‘nggi 8 hafta
@@ -1896,7 +1917,7 @@ function applyLang(){
     if(n._o===undefined)n._o=n.nodeValue;
     const v=tx(n._o);if(n.nodeValue!==v)n.nodeValue=v;
   }
-  $("lname").placeholder=tx("Load or broker");
+  $("lname").placeholder=tx("e.g. ABC Logistics…");
 }
 let qd=0;
 new MutationObserver(()=>{if(!qd){qd=1;requestAnimationFrame(()=>{qd=0;applyLang()})}}).observe(document.body,{childList:true,subtree:true});
@@ -2028,6 +2049,7 @@ function mkHTML(){
 
 
 
+window.addEventListener("beforeunload",e=>{try{if(typeof isDirty==="function"&&isDirty()){e.preventDefault();e.returnValue=""}}catch(x){}});
 /* ---------- driver tab ---------- */
 function drvWeeks(){
   const m=new Map();
@@ -2165,7 +2187,7 @@ function brDrv(){
 }
 function renderBrief(){
   const B=$("brf");if(!B)return;
-  $("nwSeg").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===nwView));
+  $("nwSeg").querySelectorAll("button").forEach(b=>{const o=b.dataset.v===nwView;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});
   B.classList.toggle("hide",nwView!=="rep");$("nwV").classList.toggle("hide",nwView!=="news");
   if(nwView!=="rep")return;
   brMerge();
@@ -2177,12 +2199,12 @@ function renderBrief(){
   h+='<p class="brhl" data-no-translate="true">'+(bt(hk))+'</p>';
   if(S)h+=nt(bt("s_spot",{eq:eqn,r:"$"+S.rpm.toFixed(2),c:S.chg==null?"—":sg$(S.chg)}));
   if(D)h+=nt(bt("s_dsl",{d:"$"+D.p.toFixed(3),c:D.c==null?"—":sg$(D.c,3)}));
-  h+='<div class="breq" role="tablist">'+Object.keys(BR_EQ).map(k=>'<button type="button" class="nwb'+(k===brEq?" on":"")+'" data-eq="'+k+'">'+BR_EQ[k]+'</button>').join("")+'</div></div>';
+  h+='<div class="breq" role="group">'+Object.keys(BR_EQ).map(k=>'<button type="button" class="nwb'+(k===brEq?" on":"")+'" aria-pressed="'+(k===brEq)+'" data-eq="'+k+'">'+BR_EQ[k]+'</button>').join("")+'</div></div>';
   // spot card
   h+='<div class="card"><h3>Spot rates</h3>';
   const ks=Object.keys(BR_EQ).map(k=>[k,brSpot(k)]);
   if(ks.some(x=>x[1])){
-    h+='<div class="brk">'+ks.map(([k,s])=>'<button type="button" class="brkt'+(k===brEq?" on":"")+'" data-eq="'+k+'"><small>'+BR_EQ[k]+'</small><b class="u">'+(s?"$"+s.rpm.toFixed(2):"—")+'</b><i class="u" style="color:'+(!s||s.chg==null?"var(--mu)":s.chg>=0?"var(--green)":"var(--orange)")+'">'+(s&&s.chg!=null?(s.chg>=0?"▲ ":"▼ ")+sg$(s.chg):"")+'</i></button>').join("")+'</div>';
+    h+='<div class="brk">'+ks.map(([k,s])=>'<button type="button" class="brkt'+(k===brEq?" on":"")+'" aria-pressed="'+(k===brEq)+'" data-eq="'+k+'"><small>'+BR_EQ[k]+'</small><b class="u">'+(s?"$"+s.rpm.toFixed(2):"—")+'</b><i class="u" style="color:'+(!s||s.chg==null?"var(--mu)":s.chg>=0?"var(--green)":"var(--orange)")+'">'+(s&&s.chg!=null?(s.chg>=0?"▲ ":"▼ ")+sg$(s.chg):"")+'</i></button>').join("")+'</div>';
     const hp=Object.keys(brH.s[brEq]||{}).sort().slice(-10).map(d=>[d,brH.s[brEq][d]]);
     if(hp.length>=3)h+='<div class="brch"><small><span>'+eqn+'</span> · <span>per mile, recent weeks</span></small>'+brLine(hp,v=>"$"+v.toFixed(2))+'</div>';
     else h+=brCols(ks.filter(x=>x[1]).flatMap(([k,s])=>s.chg!=null?[{l:BR_EQ[k]+" ‹",v:s.rpm-s.chg,t:"$"+(s.rpm-s.chg).toFixed(2),c:"var(--mu)"},{l:BR_EQ[k],v:s.rpm,t:"$"+s.rpm.toFixed(2),c:"var(--teal)"}]:[{l:BR_EQ[k],v:s.rpm,t:"$"+s.rpm.toFixed(2),c:"var(--teal)"}]));
@@ -2246,7 +2268,7 @@ function renderNews(){
   if(!document.activeElement||!document.activeElement.dataset||!document.activeElement.dataset.mk)$("nwM").innerHTML=mkHTML();
   const all=(nw&&nw.items)||[],cnt={};all.forEach(x=>cnt[x.cat]=(cnt[x.cat]||0)+1);
   if(nwCat!=="all"&&!cnt[nwCat])nwCat="all";
-  $("nwCh").innerHTML='<button type="button" class="nwb'+(nwCat==="all"?" on":"")+'" data-c="all"><span>All</span> <i>'+all.length+'</i></button>'+Object.keys(NW_CATS).filter(k=>cnt[k]).map(k=>'<button type="button" class="nwb'+(nwCat===k?" on":"")+'" data-c="'+k+'"><span class="e">'+NW_CATS[k][0]+'</span> <span>'+NW_CATS[k][1]+'</span> <i>'+cnt[k]+'</i></button>').join("");
+  $("nwCh").innerHTML='<button type="button" class="nwb'+(nwCat==="all"?" on":"")+'" aria-pressed="'+(nwCat==="all")+'" data-c="all"><span>All</span> <i>'+all.length+'</i></button>'+Object.keys(NW_CATS).filter(k=>cnt[k]).map(k=>'<button type="button" class="nwb'+(nwCat===k?" on":"")+'" aria-pressed="'+(nwCat===k)+'" data-c="'+k+'"><span class="e">'+NW_CATS[k][0]+'</span> <span>'+NW_CATS[k][1]+'</span> <i>'+cnt[k]+'</i></button>').join("");
   const list=nwCat==="all"?all:all.filter(x=>x.cat===nwCat);
   let u="";
   if(nwBusy&&!all.length)u='<span>Loading news…</span>';
