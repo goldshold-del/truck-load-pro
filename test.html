@@ -1,0 +1,52 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Truck Profit self-check</title>
+<pre id="out">Running…</pre>
+<iframe id="app" src="index.html" style="display:none"></iframe>
+<script>
+// Self-check for the money math. Open this page on the site; every line should say ok.
+const out=document.getElementById("out"),res=[];
+const near=(a,b)=>Math.abs(a-b)<0.01;
+const check=(name,ok,got)=>res.push((ok?"ok   ":"FAIL ")+name+(ok?"":"  (got "+JSON.stringify(got)+")"));
+document.getElementById("app").onload=()=>{
+  const w=document.getElementById("app").contentWindow,d=w.document;
+  const set=o=>{for(const k in o)d.getElementById(k).value=o[k]};
+  try{
+    // calc(): one load with fixed inputs (does not touch saved data)
+    set({gross:2000,loaded:1000,dead:0,tollL:0,park:0,scale:0,lump:0,wash:0,othx:0,diesel:4.10,mpg:7,driver:0.65,cfee:0,dfee:10,fact:0,
+      fBob:1600,fBob_p:"m",fTruck:6400,fTruck_p:"m",fTrailer:1950,fTrailer_p:"m",fMonO:0,fMonO_p:"m",
+      fCargo:180,fCargo_p:"w",fEld:75,fEld_p:"w",fAdm:0,fAdm_p:"w",fWkO:0,fWkO_p:"w",wmi:5000,maint:0.15,tires:0.04,tm:15});
+    const r=w.calc();
+    const fixedShare=(9950/4.345+255)*0.2,cost=4100/7+650+150+40+200+fixedShare,other=cost-200;
+    check("calc cost",near(r.cost,cost),r.cost);
+    check("calc net",near(r.net,2000-cost),r.net);
+    check("calc minimum (break-even)",near(r.be,other/0.9),r.be);
+    check("calc good price (15% target)",near(r.tg,other/0.75),r.tg);
+    check("calc counter offer = good price + 5%",near(r.ask,other/0.75*1.05),r.ask);
+    set({mpg:0,loaded:0,gross:0});const z=w.calc();
+    check("calc zero input: no NaN",[z.cost,z.net,z.be,z.tg,z.margin].every(Number.isFinite),z);
+
+    // weekPL(): fixed costs once per week, cancelled load counts only its TONU
+    const fx=[["Truck payment",500,"w"]];
+    const L=(id,gross,vc,M)=>({v:2,id,gross,L:M,Dh:0,M,cost:vc,net:gross-vc,items:[["Fuel",vc]],fx});
+    const P=w.weekPL([L(1,2000,800,1000),L(2,1500,600,700),
+      Object.assign(L(3,3000,900,900),{cancelled:true,cancelCompensation:250,cancelExtraCost:50})]);
+    check("week revenue = loads + TONU",near(P.rev,3750),P.rev);
+    check("week cost = variable + fixed once + cancel cost",near(P.tot,800+600+500+50),P.tot);
+    check("week net",near(P.net,3750-1950),P.net);
+    check("week counts",P.n===2&&P.nc===1,[P.n,P.nc]);
+
+    // mergeLoads(): newer edit wins, a delete is never undone
+    const m=w.mergeLoads(
+      [{id:1,name:"new",updatedAt:"2026-12-02T00:00:00Z"},{id:2,deleted:true,deletedAt:"2026-12-01T00:00:00Z"}],
+      [{id:1,name:"old",updatedAt:"2026-12-01T00:00:00Z"},{id:2,name:"edited later",updatedAt:"2026-12-03T00:00:00Z"},{id:3,name:"cloud only"}]);
+    const by=Object.fromEntries(m.map(x=>[x.id,x]));
+    check("merge: newer edit wins",by[1].name==="new",by[1]);
+    check("merge: delete stays deleted",by[2].deleted===true,by[2]);
+    check("merge: cloud-only load kept",!!by[3]&&m.length===3,m);
+  }catch(e){res.push("FAIL crashed: "+e.message)}
+  const bad=res.filter(x=>x.startsWith("FAIL")).length;
+  out.textContent=(bad?bad+" FAILED":"ALL OK")+"\n\n"+res.join("\n");
+  document.title=bad?"FAIL":"OK";
+};
+</script>
